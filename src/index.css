@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-amiri: 'Amiri', serif;
+    --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-amiri);
+    font-size: 16px;
+    letter-spacing: 0.01em;
+  }
+
+  html[dir="ltr"] {
+    font-family: var(--font-latin);
+    font-size: 15px;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Latin terms & science notation inside Arabic text */
+  .latin-text, .science-formula {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: var(--font-latin);
+  }
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
