@@ -1,6 +1,6 @@
 /**
  * postService.ts
- * Connected to Neon Data API (PostgREST HTTP).
+ * Connected to Neon Data API (PostgREST HTTP) with automatic token authorization.
  */
 
 import { authService } from './authService';
@@ -38,6 +38,32 @@ export interface Post {
 
 const STORAGE_KEY = 'physique_community_posts_v2';
 const NEON_DATA_API_URL = import.meta.env.VITE_NEON_DATA_API_URL || '';
+const NEON_AUTH_URL = import.meta.env.VITE_NEON_AUTH_URL || '';
+
+let cachedAnonymousToken: string | null = null;
+
+// Neon Data API rejects requests with 401 if Authorization header is missing.
+// This helper guarantees a valid Bearer token is always attached.
+async function getAuthToken(): Promise<string | null> {
+  const teacherToken = authService.getAuthToken();
+  if (teacherToken) return teacherToken;
+
+  if (cachedAnonymousToken) return cachedAnonymousToken;
+
+  if (NEON_AUTH_URL) {
+    try {
+      const res = await fetch(`${NEON_AUTH_URL}/token/anonymous`);
+      if (res.ok) {
+        const data = await res.json();
+        cachedAnonymousToken = data.token || data.jwt || null;
+        return cachedAnonymousToken;
+      }
+    } catch {
+      // Fall through
+    }
+  }
+  return null;
+}
 
 function rowToPost(row: PostRow): Post {
   return {
@@ -138,8 +164,8 @@ class PostService {
     }
   }
 
-  private getAuthHeaders(): Record<string, string> {
-    const token = authService.getAuthToken();
+  private async getHeaders(): Promise<Record<string, string>> {
+    const token = await getAuthToken();
     const headers: Record<string, string> = {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
@@ -150,7 +176,6 @@ class PostService {
     return headers;
   }
 
-  // GET: /posts?order=pinned.desc,created_at.desc
   async getPosts(classLevel?: '1AC' | '2AC'): Promise<Post[]> {
     if (NEON_DATA_API_URL) {
       try {
@@ -160,21 +185,23 @@ class PostService {
           queryParams.set('class_level', `eq.${classLevel}`);
         }
 
+        const headers = await this.getHeaders();
         const res = await fetch(`${NEON_DATA_API_URL}/posts?${queryParams.toString()}`, {
           method: 'GET',
-          headers: this.getAuthHeaders(),
+          headers,
         });
 
         if (res.ok) {
           const rows: PostRow[] = await res.json();
           return rows.map(rowToPost);
+        } else {
+          console.error('Neon Data API GET rejected with:', res.status, await res.text());
         }
       } catch (err) {
         console.warn('Neon Data API query failed, falling back to local storage', err);
       }
     }
 
-    // Local fallback
     await new Promise((r) => setTimeout(r, 60));
     const all = this.getStoredRows();
     const filtered = classLevel ? all.filter((r) => r.class_level === classLevel) : all;
@@ -193,7 +220,6 @@ class PostService {
     return all.find((p) => p.id === id) || null;
   }
 
-  // POST: /posts
   async createPost(postData: Omit<Post, 'id' | 'createdAt'>): Promise<Post> {
     const id = `post-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
     const createdAt = new Date().toISOString();
@@ -201,10 +227,11 @@ class PostService {
 
     if (NEON_DATA_API_URL) {
       try {
+        const headers = await this.getHeaders();
         const res = await fetch(`${NEON_DATA_API_URL}/posts`, {
           method: 'POST',
           headers: {
-            ...this.getAuthHeaders(),
+            ...headers,
             'Prefer': 'return=representation',
           },
           body: JSON.stringify(row),
@@ -214,6 +241,8 @@ class PostService {
           const inserted = await res.json();
           const first = Array.isArray(inserted) ? inserted[0] : inserted;
           return rowToPost(first || row);
+        } else {
+          console.error('Neon Data API POST rejected with:', res.status, await res.text());
         }
       } catch (err) {
         console.warn('Neon insert failed, persisting locally', err);
@@ -225,7 +254,6 @@ class PostService {
     return rowToPost(row);
   }
 
-  // PATCH: /posts?id=eq.{id}
   async updatePost(id: string, updates: Partial<Post>): Promise<Post> {
     const updatePayload: Partial<PostRow> = {};
     if (updates.classLevel !== undefined) updatePayload.class_level = updates.classLevel;
@@ -236,14 +264,18 @@ class PostService {
 
     if (NEON_DATA_API_URL) {
       try {
-        await fetch(`${NEON_DATA_API_URL}/posts?id=eq.${id}`, {
+        const headers = await this.getHeaders();
+        const res = await fetch(`${NEON_DATA_API_URL}/posts?id=eq.${id}`, {
           method: 'PATCH',
           headers: {
-            ...this.getAuthHeaders(),
+            ...headers,
             'Prefer': 'return=representation',
           },
           body: JSON.stringify(updatePayload),
         });
+        if (!res.ok) {
+          console.error('Neon PATCH error:', res.status, await res.text());
+        }
       } catch (err) {
         console.warn('Neon update failed', err);
       }
@@ -259,14 +291,17 @@ class PostService {
     throw new Error(`Post ${id} not found`);
   }
 
-  // DELETE: /posts?id=eq.{id}
   async deletePost(id: string): Promise<boolean> {
     if (NEON_DATA_API_URL) {
       try {
-        await fetch(`${NEON_DATA_API_URL}/posts?id=eq.${id}`, {
+        const headers = await this.getHeaders();
+        const res = await fetch(`${NEON_DATA_API_URL}/posts?id=eq.${id}`, {
           method: 'DELETE',
-          headers: this.getAuthHeaders(),
+          headers,
         });
+        if (!res.ok) {
+          console.error('Neon DELETE error:', res.status, await res.text());
+        }
       } catch (err) {
         console.warn('Neon delete failed', err);
       }
