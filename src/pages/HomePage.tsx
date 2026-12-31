@@ -47,7 +47,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
   return (
-    <div className="w-full bg-[#FAF9F6]">
+    <div className="w-full bg-[#FAF9F6] overflow-x-hidden">
       <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 pb-8 w-full">
         {/* Header Hero Section */}
         <div className="text-center mb-3 sm:mb-4">
@@ -67,12 +67,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        {/* Welcoming Lab Hero Illustration */}
-        <div className="my-2 sm:my-4 flex justify-center">
+        {/* Welcoming Lab Hero Illustration (.webp with mix-blend-multiply) */}
+        <div className="my-2 sm:my-4 flex justify-center w-full overflow-hidden">
           <img
-            src="/students-lab.png"
+            src="/students-lab.webp"
             alt="Laboratoire de physique-chimie"
-            className="w-full max-w-[260px] sm:max-w-xs md:max-w-sm object-contain mix-blend-multiply select-none pointer-events-none"
+            className="w-full max-w-xs sm:max-w-sm md:max-w-md mx-auto object-contain mix-blend-multiply select-none pointer-events-none"
             loading="eager"
           />
         </div>
@@ -151,7 +151,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   {language === 'ar' ? siteConfig.classDetails['2AC'].nameFr : siteConfig.classDetails['2AC'].nameAr}
                 </div>
 
-                {/* Clean French Chapter Titles with high readability */}
+                {/* Clean French Chapter Titles */}
                 <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
                   {CHAPTERS_2AC.map((chap, i) => (
                     <span
