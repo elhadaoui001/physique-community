@@ -51,14 +51,12 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-        <Header
-          currentPath={currentPath}
-          onNavigate={navigateTo}
-          isTeacherAuthenticated={isTeacherAuthenticated}
-        />
+      <div className="min-h-screen bg-[#FAF9F6] text-slate-800 flex flex-col font-sans">
+        {/* Render Header EXACTLY ONCE */}
+        <Header onNavigate={navigateTo} />
 
-        <div className="flex-1">
+        {/* Content View - Appears immediately below header */}
+        <div className="flex-1 w-full bg-[#FAF9F6]">
           {currentPath === '/' && <HomePage onNavigate={navigateTo} />}
           {currentPath === '/1ac' && <ClassFeedPage classLevel="1AC" onNavigate={navigateTo} />}
           {currentPath === '/2ac' && <ClassFeedPage classLevel="2AC" onNavigate={navigateTo} />}
