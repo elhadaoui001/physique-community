@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, RefreshCw, BookOpen } from 'lucide-react';
+import { RefreshCw, BookOpen } from 'lucide-react';
 import siteConfig, { ClassLevel } from '../config/siteConfig';
 import postService, { Post } from '../services/postService';
 import PostCard from '../components/PostCard';
@@ -11,13 +11,12 @@ interface ClassFeedPageProps {
 }
 
 export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavigate }) => {
-  const { language, dir, t } = useLanguage();
+  const { t } = useLanguage();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const classInfo = siteConfig.classDetails[classLevel];
-  const otherClass: ClassLevel = classLevel === '1AC' ? '2AC' : '1AC';
 
   const loadPosts = async (showSpinner = false) => {
     if (showSpinner) setRefreshing(true);
@@ -38,64 +37,43 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [classLevel]);
 
-  const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
-
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
-      <main className="max-w-3xl mx-auto px-4 py-5 sm:py-8 w-full">
-        {/* Class Banner */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 mb-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5">
+    <div className="min-h-screen bg-[#FAF9F6] flex flex-col justify-between">
+      <main className="max-w-3xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 w-full">
+        {/* Compact Single-Row Class Header Bar */}
+        <div className="bg-white rounded-2xl border border-[#E8E5DD] px-3.5 py-2.5 sm:px-4 sm:py-3 mb-4 sm:mb-6 shadow-xs flex items-center justify-between gap-3">
+          {/* Badge & French Title Only */}
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             <div
-              className={`w-12 h-12 rounded-xl flex items-center justify-center font-mono font-extrabold text-lg shrink-0 shadow-xs ${
-                classLevel === '1AC' ? 'bg-blue-600 text-white' : 'bg-emerald-600 text-white'
+              className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-mono font-extrabold text-sm sm:text-lg shrink-0 shadow-xs ${
+                classLevel === '1AC' ? 'bg-[#4A90D9] text-white' : 'bg-[#3FA796] text-white'
               }`}
             >
               {classLevel}
             </div>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-lg sm:text-xl font-bold text-slate-900">
-                  {language === 'ar' ? classInfo.nameAr : classInfo.nameFr}
-                </h1>
-                <span className="text-xs font-mono text-slate-400 font-medium">
-                  ({language === 'ar' ? classInfo.nameFr : classInfo.nameAr})
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5 line-clamp-1">
-                {classInfo.description}
-              </p>
-            </div>
+            <h1 className="text-sm sm:text-lg font-bold text-slate-900 truncate tracking-tight">
+              {classInfo.nameFr}
+            </h1>
           </div>
 
-          <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate(`/${otherClass.toLowerCase()}`)}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <span>{t('switchTo')} {otherClass}</span>
-              <ArrowIcon className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => loadPosts(true)}
-              title={t('refresh')}
-              disabled={refreshing}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer flex items-center justify-center"
-            >
-              <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-blue-600' : ''}`} />
-            </button>
-          </div>
+          {/* Refresh Button Only */}
+          <button
+            type="button"
+            onClick={() => loadPosts(true)}
+            title={t('refresh')}
+            disabled={refreshing}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer flex items-center justify-center shrink-0"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${refreshing ? 'animate-spin text-[#4A90D9]' : ''}`} />
+          </button>
         </div>
 
         {/* Feed Posts */}
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((n) => (
-              <div key={n} className="bg-white rounded-2xl p-6 border border-slate-200 animate-pulse">
+              <div key={n} className="bg-white rounded-2xl p-6 border border-[#E8E5DD] animate-pulse">
                 <div className="h-4 bg-slate-200 rounded-md w-1/4 mb-4" />
                 <div className="h-6 bg-slate-200 rounded-md w-3/4 mb-3" />
                 <div className="h-4 bg-slate-100 rounded-md w-full mb-2" />
@@ -105,14 +83,14 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
             ))}
           </div>
         ) : posts.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-slate-200">
+          <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-[#E8E5DD]">
             <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
             <h3 className="text-base font-bold text-slate-800 mb-1">{t('noPosts')}</h3>
             <p className="text-xs text-slate-500 mb-4">{t('noPostsDesc')}</p>
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#4A90D9] text-white text-xs font-bold cursor-pointer"
             >
               {t('backToHome')}
             </button>
@@ -133,18 +111,18 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
         )}
       </main>
 
-      <footer className="w-full border-t border-slate-200 bg-white py-5 px-4 mt-8">
-        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <footer className="w-full border-t border-[#E8E5DD] bg-white/70 py-4 px-4 mt-6">
+        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-700">{siteConfig.brandName}</span>
+            <span className="font-bold text-slate-800">{siteConfig.brandName}</span>
             <span>·</span>
-            <span>{language === 'ar' ? classInfo.nameAr : classInfo.nameFr}</span>
+            <span>{classInfo.nameFr}</span>
           </div>
 
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="text-blue-600 hover:text-blue-800 font-bold cursor-pointer"
+            className="text-[#4A90D9] hover:text-blue-800 font-bold cursor-pointer"
           >
             {t('backToLevelSelect')}
           </button>

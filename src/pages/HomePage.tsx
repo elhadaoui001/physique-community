@@ -70,12 +70,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {t('chooseLevel')}
         </p>
 
-        {/* 2-Column Grid on Mobile & Desktop (Side by Side) */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 max-w-3xl mx-auto mb-6 sm:mb-8">
-          {/* Card 1: 1AC (with /matter_state.mp4 looping video background) */}
+        {/* 2-Column Grid: Same Dimensions, Taller matching height, side-by-side */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 items-stretch max-w-3xl mx-auto mb-6 sm:mb-8">
+          {/* Card 1: 1AC (Taller matching height with /matter_state.mp4) */}
           <div
             onClick={() => onNavigate('/1ac')}
-            className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D5E5F7] hover:border-[#4A90D9] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D5E5F7] hover:border-[#4A90D9] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99] min-h-[340px] sm:min-h-[420px] h-full"
           >
             {/* Seamless Looping Video Background */}
             <video
@@ -86,11 +86,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               playsInline
               preload="auto"
               controls={false}
-              className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
             />
 
-            {/* Clear content wrapper (bg-white/25 with NO backdrop-blur) */}
-            <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between transition-colors group-hover:bg-white/15">
+            {/* Content wrapper: flex-col justify-between h-full */}
+            <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between h-full transition-colors group-hover:bg-white/15">
               <div>
                 <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
                   <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-[#BEE3F8] flex items-center justify-center text-[#0D3B34] shadow-xs group-hover:bg-[#4A90D9] group-hover:text-white transition-all shrink-0">
@@ -106,7 +106,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   {language === 'ar' ? siteConfig.classDetails['1AC'].nameAr : siteConfig.classDetails['1AC'].nameFr}
                 </h2>
 
-                {/* Subtitle with tracking-normal so Arabic letters connect properly */}
+                {/* Subtitle with tracking-normal */}
                 <div className="text-[10px] sm:text-xs font-semibold tracking-normal mb-2 sm:mb-3 text-[#0D3B34] [text-shadow:_0_1px_2px_rgba(255,255,255,0.95)]">
                   {language === 'ar' ? siteConfig.classDetails['1AC'].nameFr : siteConfig.classDetails['1AC'].nameAr}
                 </div>
@@ -134,10 +134,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Card 2: 2AC (with /reaction-2ac.mp4 looping video background) */}
+          {/* Card 2: 2AC (Taller matching height with /reaction-2ac.mp4) */}
           <div
             onClick={() => onNavigate('/2ac')}
-            className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D1EBE5] hover:border-[#3FA796] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D1EBE5] hover:border-[#3FA796] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99] min-h-[340px] sm:min-h-[420px] h-full"
           >
             {/* Seamless Looping Video Background */}
             <video
@@ -148,11 +148,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               playsInline
               preload="auto"
               controls={false}
-              className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
             />
 
-            {/* Clear content wrapper (bg-white/25 with NO backdrop-blur) */}
-            <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between transition-colors group-hover:bg-white/15">
+            {/* Content wrapper: flex-col justify-between h-full */}
+            <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between h-full transition-colors group-hover:bg-white/15">
               <div>
                 <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
                   <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-[#B2E5DC] flex items-center justify-center text-[#0D3B34] shadow-xs group-hover:bg-[#3FA796] group-hover:text-white transition-all shrink-0">
@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   {language === 'ar' ? siteConfig.classDetails['2AC'].nameAr : siteConfig.classDetails['2AC'].nameFr}
                 </h2>
 
-                {/* Subtitle with tracking-normal so Arabic letters connect properly */}
+                {/* Subtitle with tracking-normal */}
                 <div className="text-[10px] sm:text-xs font-semibold tracking-normal mb-2 sm:mb-3 text-[#0D3B34] [text-shadow:_0_1px_2px_rgba(255,255,255,0.95)]">
                   {language === 'ar' ? siteConfig.classDetails['2AC'].nameFr : siteConfig.classDetails['2AC'].nameAr}
                 </div>
