@@ -49,18 +49,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div className="w-full bg-[#FAF9F6] overflow-x-hidden">
       <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-2 sm:pt-4 pb-8 w-full">
-        {/* Header Hero Section (Badge removed, Title & Subtitle moved up) */}
+        {/* Header Hero Section (Title only, subtitle removed) */}
         <div className="text-center mb-2 sm:mb-3">
-          <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-1.5 sm:mb-2">
+          <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
             {t('welcomeLine')}
           </h1>
-
-          <p className="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            {t('welcomeSubtitle')}
-          </p>
         </div>
 
-        {/* Welcoming Lab Hero Illustration (Moved up closer to the title) */}
+        {/* Welcoming Lab Hero Illustration (Directly below title) */}
         <div className="my-1.5 sm:my-3 flex justify-center w-full overflow-hidden">
           <img
             src="/students-lab.webp"
