@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Sparkles, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Users } from 'lucide-react';
 import siteConfig from '../config/siteConfig';
 import postService, { Post } from '../services/postService';
 import { useLanguage } from '../context/LanguageContext';
@@ -48,17 +48,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div className="w-full bg-[#FAF9F6] overflow-x-hidden">
-      <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 pb-8 w-full">
-        {/* Header Hero Section */}
-        <div className="text-center mb-3 sm:mb-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF3FC] border border-[#CDE3FA] text-[#2B6CB0] text-xs font-bold mb-2.5 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#4A90D9]" />
-            <span className="font-mono">{siteConfig.brandName}</span>
-            <span aria-hidden="true" className="text-blue-300">·</span>
-            <span>{t('subject')}</span>
-          </div>
-
-          <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+      <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-2 sm:pt-4 pb-8 w-full">
+        {/* Header Hero Section (Badge removed, Title & Subtitle moved up) */}
+        <div className="text-center mb-2 sm:mb-3">
+          <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-1.5 sm:mb-2">
             {t('welcomeLine')}
           </h1>
 
@@ -67,8 +60,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        {/* Welcoming Lab Hero Illustration */}
-        <div className="my-2 sm:my-4 flex justify-center w-full overflow-hidden">
+        {/* Welcoming Lab Hero Illustration (Moved up closer to the title) */}
+        <div className="my-1.5 sm:my-3 flex justify-center w-full overflow-hidden">
           <img
             src="/students-lab.webp"
             alt="Laboratoire de physique-chimie"
@@ -77,7 +70,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           />
         </div>
 
-        <p className="text-center text-xs sm:text-sm font-bold text-slate-700 mb-3 sm:mb-5">
+        <p className="text-center text-xs sm:text-sm font-bold text-slate-700 mb-2.5 sm:mb-4">
           {t('chooseLevel')}
         </p>
 
