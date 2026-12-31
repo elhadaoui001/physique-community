@@ -49,14 +49,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div className="w-full bg-[#FAF9F6] overflow-x-hidden">
       <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-2 sm:pt-4 pb-8 w-full">
-        {/* Header Hero Section (Title only, subtitle removed) */}
+        {/* Header Hero Section */}
         <div className="text-center mb-2 sm:mb-3">
           <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
             {t('welcomeLine')}
           </h1>
         </div>
 
-        {/* Welcoming Lab Hero Illustration (Directly below title) */}
+        {/* Welcoming Lab Hero Illustration */}
         <div className="my-1.5 sm:my-3 flex justify-center w-full overflow-hidden">
           <img
             src="/students-lab.webp"
@@ -72,45 +72,64 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         {/* 2-Column Grid on Mobile & Desktop (Side by Side) */}
         <div className="grid grid-cols-2 gap-2.5 sm:gap-5 max-w-3xl mx-auto mb-6 sm:mb-8">
-          {/* Card 1: 1AC */}
+          {/* Card 1: 1AC (with /matter_state.mp4 looping video background) */}
           <div
             onClick={() => onNavigate('/1ac')}
-            className="group relative bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border-2 border-[#D5E5F7] hover:border-[#4A90D9] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D5E5F7] hover:border-[#4A90D9] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99]"
           >
-            <div>
-              <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#EAF3FC] border border-[#BEE3F8] flex items-center justify-center text-[#2B6CB0] shadow-xs group-hover:bg-[#4A90D9] group-hover:text-white transition-all shrink-0">
-                  <span className="text-sm sm:text-lg font-extrabold font-mono">1AC</span>
-                </div>
-                <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md sm:rounded-lg bg-slate-50 text-slate-500 border border-slate-200/60 font-mono text-center">
-                  {loading ? '...' : `${posts1AC.length} ${language === 'ar' ? 'منشور' : 'posts'}`}
-                </span>
-              </div>
+            {/* Seamless Looping Video Background */}
+            <video
+              src="/matter_state.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              controls={false}
+              className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+            />
 
-              <h2 className="text-sm sm:text-xl font-bold text-slate-900 group-hover:text-[#2B6CB0] transition-colors leading-tight mb-0.5">
-                {language === 'ar' ? siteConfig.classDetails['1AC'].nameAr : siteConfig.classDetails['1AC'].nameFr}
-              </h2>
-              <div className="text-[10px] sm:text-xs font-medium text-slate-400 font-mono mb-2 sm:mb-3">
-                {language === 'ar' ? siteConfig.classDetails['1AC'].nameFr : siteConfig.classDetails['1AC'].nameAr}
-              </div>
-
-              {/* Clean French Chapter Titles */}
-              <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
-                {CHAPTERS_1AC.map((chap, i) => (
-                  <span
-                    key={i}
-                    className="inline-block text-[10px] sm:text-xs px-2 py-1 rounded-md sm:rounded-lg bg-[#F2F7FD] text-[#2B6CB0] border border-[#D5E5F7] font-medium leading-tight text-start"
-                  >
-                    {chap}
+            {/* Clear content wrapper (bg-white/25 with NO backdrop-blur) */}
+            <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between transition-colors group-hover:bg-white/15">
+              <div>
+                <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-[#BEE3F8] flex items-center justify-center text-[#0D3B34] shadow-xs group-hover:bg-[#4A90D9] group-hover:text-white transition-all shrink-0">
+                    <span className="text-sm sm:text-lg font-extrabold font-mono">1AC</span>
+                  </div>
+                  <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md sm:rounded-lg bg-white/85 text-[#0D3B34] border border-white/60 font-mono text-center shadow-xs">
+                    {loading ? '...' : `${posts1AC.length} ${language === 'ar' ? 'منشور' : 'posts'}`}
                   </span>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            <div className="pt-2 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-[#2B6CB0] font-bold text-xs sm:text-sm">
-              <span className="truncate">{language === 'ar' ? 'الدخول' : 'Accéder'} 1AC</span>
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EAF3FC] group-hover:bg-[#4A90D9] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
-                <ArrowIcon className="w-3.5 h-3.5" />
+                {/* 1AC Title with text shadow */}
+                <h2 className="text-sm sm:text-xl font-bold leading-tight mb-0.5 text-[#0D3B34] [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
+                  {language === 'ar' ? siteConfig.classDetails['1AC'].nameAr : siteConfig.classDetails['1AC'].nameFr}
+                </h2>
+
+                {/* Subtitle with tracking-normal so Arabic letters connect properly */}
+                <div className="text-[10px] sm:text-xs font-semibold tracking-normal mb-2 sm:mb-3 text-[#0D3B34] [text-shadow:_0_1px_2px_rgba(255,255,255,0.95)]">
+                  {language === 'ar' ? siteConfig.classDetails['1AC'].nameFr : siteConfig.classDetails['1AC'].nameAr}
+                </div>
+
+                {/* Clean French Chapter Titles with bg-white/80 */}
+                <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
+                  {CHAPTERS_1AC.map((chap, i) => (
+                    <span
+                      key={i}
+                      className="inline-block text-[10px] sm:text-xs px-2 py-1 rounded-md sm:rounded-lg bg-white/80 text-[#0D3B34] border border-white/90 font-bold leading-tight text-start shadow-xs"
+                    >
+                      {chap}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom CTA Button */}
+              <div className="pt-2 sm:pt-3 border-t border-[#0D3B34]/20 flex items-center justify-between text-[#0D3B34] font-bold text-xs sm:text-sm [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
+                <span className="truncate">{language === 'ar' ? 'الدخول' : 'Accéder'} 1AC</span>
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/85 group-hover:bg-[#4A90D9] group-hover:text-white flex items-center justify-center transition-colors shrink-0 shadow-xs">
+                  <ArrowIcon className="w-3.5 h-3.5 text-[#0D3B34] group-hover:text-white" />
+                </div>
               </div>
             </div>
           </div>
