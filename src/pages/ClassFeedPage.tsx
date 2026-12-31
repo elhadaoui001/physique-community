@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshCw, BookOpen } from 'lucide-react';
 import siteConfig, { ClassLevel } from '../config/siteConfig';
-import postService, { Post } from '../services/postService';
+import postService, { Post, Attachment } from '../services/postService';
 import PostCard from '../components/PostCard';
+import ImageLightbox from '../components/ImageLightbox';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ClassFeedPageProps {
@@ -10,11 +11,21 @@ interface ClassFeedPageProps {
   onNavigate: (path: string) => void;
 }
 
+const COMIC_2AC_ATTACHMENT: Attachment[] = [
+  {
+    id: 'comic-2ac-history',
+    type: 'image',
+    name: "Histoire de l'atome et des molécules",
+    url: '/comic-history-2ac.webp',
+  },
+];
+
 export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavigate }) => {
   const { t } = useLanguage();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [isComicLightboxOpen, setIsComicLightboxOpen] = useState<boolean>(false);
 
   const classInfo = siteConfig.classDetails[classLevel];
 
@@ -42,7 +53,6 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
       <main className="max-w-3xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 w-full">
         {/* Compact Single-Row Class Header Bar */}
         <div className="bg-white rounded-2xl border border-[#E8E5DD] px-3.5 py-2.5 sm:px-4 sm:py-3 mb-4 sm:mb-6 shadow-xs flex items-center justify-between gap-3">
-          {/* Badge & French Title Only */}
           <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             <div
               className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-mono font-extrabold text-sm sm:text-lg shrink-0 shadow-xs ${
@@ -57,7 +67,6 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
             </h1>
           </div>
 
-          {/* Refresh Button Only */}
           <button
             type="button"
             onClick={() => loadPosts(true)}
@@ -68,6 +77,19 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
             <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${refreshing ? 'animate-spin text-[#4A90D9]' : ''}`} />
           </button>
         </div>
+
+        {/* 2AC Full-Width Historical Comic Banner (Click opens full-screen lightbox) */}
+        {classLevel === '2AC' && (
+          <div className="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm mb-6 transition-all hover:border-slate-300">
+            <img
+              src="/comic-history-2ac.webp"
+              alt="Histoire de l'atome et des molécules"
+              onClick={() => setIsComicLightboxOpen(true)}
+              className="w-full h-auto object-contain block cursor-zoom-in"
+              loading="eager"
+            />
+          </div>
+        )}
 
         {/* Feed Posts */}
         {loading ? (
@@ -110,6 +132,17 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
           </div>
         )}
       </main>
+
+      {/* Comic Full-Screen Lightbox with Zoom for Reading Speech Bubbles */}
+      {classLevel === '2AC' && (
+        <ImageLightbox
+          images={COMIC_2AC_ATTACHMENT}
+          currentIndex={0}
+          isOpen={isComicLightboxOpen}
+          onClose={() => setIsComicLightboxOpen(false)}
+          onNavigate={() => {}}
+        />
+      )}
 
       <footer className="w-full border-t border-[#E8E5DD] bg-white/70 py-4 px-4 mt-6">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
