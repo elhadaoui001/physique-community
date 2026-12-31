@@ -126,45 +126,49 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Card 2: 2AC */}
+          {/* Card 2: 2AC (with /bg-scientists.webp and frosted overlay) */}
           <div
             onClick={() => onNavigate('/2ac')}
-            className="group relative bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border-2 border-[#D1EBE5] hover:border-[#3FA796] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between active:scale-[0.99]"
+            style={{ backgroundImage: "url('/bg-scientists.webp')" }}
+            className="group relative bg-cover bg-center overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D1EBE5] hover:border-[#3FA796] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99]"
           >
-            <div>
-              <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E8F7F4] border border-[#B2E5DC] flex items-center justify-center text-[#236E62] shadow-xs group-hover:bg-[#3FA796] group-hover:text-white transition-all shrink-0">
-                  <span className="text-sm sm:text-lg font-extrabold font-mono">2AC</span>
-                </div>
-                <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md sm:rounded-lg bg-slate-50 text-slate-500 border border-slate-200/60 font-mono text-center">
-                  {loading ? '...' : `${posts2AC.length} ${language === 'ar' ? 'منشور' : 'posts'}`}
-                </span>
-              </div>
-
-              <h2 className="text-sm sm:text-xl font-bold text-slate-900 group-hover:text-[#236E62] transition-colors leading-tight mb-0.5">
-                {language === 'ar' ? siteConfig.classDetails['2AC'].nameAr : siteConfig.classDetails['2AC'].nameFr}
-              </h2>
-              <div className="text-[10px] sm:text-xs font-medium text-slate-400 font-mono mb-2 sm:mb-3">
-                {language === 'ar' ? siteConfig.classDetails['2AC'].nameFr : siteConfig.classDetails['2AC'].nameAr}
-              </div>
-
-              {/* Clean French Chapter Titles */}
-              <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
-                {CHAPTERS_2AC.map((chap, i) => (
-                  <span
-                    key={i}
-                    className="inline-block text-[10px] sm:text-xs px-2 py-1 rounded-md sm:rounded-lg bg-[#F0FAF7] text-[#236E62] border border-[#C5EDE4] font-medium leading-tight text-start"
-                  >
-                    {chap}
+            {/* Frosted glass overlay: ensures chapter pills and titles stay clear & readable */}
+            <div className="bg-white/75 backdrop-blur-[2px] p-3 sm:p-5 flex-1 flex flex-col justify-between transition-colors group-hover:bg-white/65">
+              <div>
+                <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#E8F7F4]/90 border border-[#B2E5DC] flex items-center justify-center text-[#236E62] shadow-xs group-hover:bg-[#3FA796] group-hover:text-white transition-all shrink-0">
+                    <span className="text-sm sm:text-lg font-extrabold font-mono">2AC</span>
+                  </div>
+                  <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md sm:rounded-lg bg-white/90 text-slate-600 border border-slate-200/60 font-mono text-center shadow-xs">
+                    {loading ? '...' : `${posts2AC.length} ${language === 'ar' ? 'منشور' : 'posts'}`}
                   </span>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            <div className="pt-2 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-[#236E62] font-bold text-xs sm:text-sm">
-              <span className="truncate">{language === 'ar' ? 'الدخول' : 'Accéder'} 2AC</span>
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#E8F7F4] group-hover:bg-[#3FA796] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
-                <ArrowIcon className="w-3.5 h-3.5" />
+                <h2 className="text-sm sm:text-xl font-bold text-slate-900 group-hover:text-[#236E62] transition-colors leading-tight mb-0.5">
+                  {language === 'ar' ? siteConfig.classDetails['2AC'].nameAr : siteConfig.classDetails['2AC'].nameFr}
+                </h2>
+                <div className="text-[10px] sm:text-xs font-medium text-slate-500 font-mono mb-2 sm:mb-3">
+                  {language === 'ar' ? siteConfig.classDetails['2AC'].nameFr : siteConfig.classDetails['2AC'].nameAr}
+                </div>
+
+                {/* Clean French Chapter Titles with high readability */}
+                <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
+                  {CHAPTERS_2AC.map((chap, i) => (
+                    <span
+                      key={i}
+                      className="inline-block text-[10px] sm:text-xs px-2 py-1 rounded-md sm:rounded-lg bg-[#F0FAF7]/95 text-[#236E62] border border-[#C5EDE4] font-semibold leading-tight text-start shadow-2xs"
+                    >
+                      {chap}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2 sm:pt-3 border-t border-slate-200/80 flex items-center justify-between text-[#236E62] font-bold text-xs sm:text-sm">
+                <span className="truncate">{language === 'ar' ? 'الدخول' : 'Accéder'} 2AC</span>
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#E8F7F4]/90 group-hover:bg-[#3FA796] group-hover:text-white flex items-center justify-center transition-colors shrink-0 shadow-xs">
+                  <ArrowIcon className="w-3.5 h-3.5" />
+                </div>
               </div>
             </div>
           </div>
