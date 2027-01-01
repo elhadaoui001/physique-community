@@ -52,10 +52,9 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-[#FAF9F6] text-slate-800 flex flex-col font-sans">
-        {/* Render Header EXACTLY ONCE */}
-        <Header onNavigate={navigateTo} />
+        {/* Pass currentPath so Header knows when to show 1AC / 2AC banners */}
+        <Header currentPath={currentPath} onNavigate={navigateTo} />
 
-        {/* Content View - Appears immediately below header */}
         <div className="flex-1 w-full bg-[#FAF9F6]">
           {currentPath === '/' && <HomePage onNavigate={navigateTo} />}
           {currentPath === '/1ac' && <ClassFeedPage classLevel="1AC" onNavigate={navigateTo} />}
