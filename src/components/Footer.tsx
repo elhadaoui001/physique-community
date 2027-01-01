@@ -58,18 +58,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </button>
         </nav>
 
-        {/* Right: Copyright line (strictly in LTR) + discreet admin link */}
-        <div className="flex items-center gap-3">
-          <span dir="ltr" className="text-xs text-slate-400 font-mono select-none">
-            © 2027 physique-community.org
-          </span>
+        {/* Right: Copyright line (LTR) + subtle clickable dot for Admin */}
+        <div dir="ltr" className="flex items-center gap-1 text-xs text-slate-400 font-mono select-none">
+          <span>© 2027 physique-community.org</span>
           <button
             type="button"
             onClick={() => onNavigate('/admin')}
-            title={t('adminArea')}
-            className="text-slate-300 hover:text-slate-600 text-xs transition-colors cursor-pointer"
+            aria-label="Admin"
+            title="Admin"
+            className="text-slate-300 hover:text-blue-500 transition-colors cursor-pointer text-sm leading-none p-0.5"
           >
-            •
+            ·
           </button>
         </div>
       </div>
