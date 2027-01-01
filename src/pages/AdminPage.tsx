@@ -14,7 +14,7 @@ import {
   RefreshCcw,
   Eye,
   X,
-  Upload
+  Upload,
 } from 'lucide-react';
 import { ClassLevel } from '../config/siteConfig';
 import postService, { Post, Attachment, AttachmentType } from '../services/postService';
@@ -27,7 +27,7 @@ interface AdminPageProps {
 }
 
 export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(authService.isAuthenticated());
@@ -55,7 +55,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [newAttUrl, setNewAttUrl] = useState<string>('');
   const [newAttSize, setNewAttSize] = useState<string>('');
   const [attFormError, setAttFormError] = useState<string>('');
-  const [isCompressing, setIsCompressing] = useState<boolean>(false);
+  const [isUploading, setIsUploading] = useState<boolean>(false);
 
   // Feedback alerts
   const [successMessage, setSuccessMessage] = useState<string>('');
@@ -147,28 +147,31 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Direct client-side image compression & addition
-  const handleImageFilePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Direct client-side image and PDF upload handler
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setIsCompressing(true);
+    setIsUploading(true);
+    setAttFormError('');
     try {
       const uploaded = await storageService.uploadFile(file);
       setAttachments((prev) => [
         ...prev,
         {
           id: `att-${Date.now()}`,
-          type: 'image',
+          type: uploaded.type, // 'image' or 'pdf'
           name: uploaded.name,
           url: uploaded.url,
           size: uploaded.size,
         },
       ]);
     } catch {
-      setAttFormError('فشل ضغط ورفع الصورة');
+      setAttFormError(
+        language === 'ar' ? 'فشل رفع الملف وتجهيزه' : 'Échec du téléversement du fichier'
+      );
     } finally {
-      setIsCompressing(false);
+      setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
     }
   };
@@ -263,6 +266,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     return p.classLevel === filterClass;
   });
 
+  // Login View
   if (!isAuthenticated) {
     return (
       <div className="min-h-[calc(100vh-64px)] flex items-center justify-center p-4 bg-slate-50">
@@ -323,6 +327,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     );
   }
 
+  // Admin Dashboard View
   return (
     <div className="min-h-screen bg-slate-50 pb-16">
       <div className="bg-white border-b border-slate-200">
@@ -491,24 +496,34 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 {t('attachmentsLabel')} ({attachments.length}):
               </label>
 
-              {/* Direct image upload with client compression */}
+              {/* Direct image & PDF upload button */}
               <div className="mb-4 p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/60 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <Upload className="w-5 h-5 text-blue-600 shrink-0" />
                   <span className="text-xs font-bold text-blue-900">
-                    {t('directUpload')}
+                    {language === 'ar'
+                      ? 'رفع صورة تجربة أو مستند PDF مباشرة:'
+                      : 'Téléverser une image ou un document PDF :'}
                   </span>
                 </div>
 
                 <label className="min-h-[38px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors">
                   <Plus className="w-4 h-4" />
-                  <span>{isCompressing ? t('compressingImage') : t('selectImageBtn')}</span>
+                  <span>
+                    {isUploading
+                      ? language === 'ar'
+                        ? 'جاري تجهيز الملف...'
+                        : 'Téléversement en cours...'
+                      : language === 'ar'
+                      ? 'اختر صورة أو ملف PDF'
+                      : 'Choisir image ou PDF'}
+                  </span>
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept="image/*"
-                    onChange={handleImageFilePick}
-                    disabled={isCompressing}
+                    accept="image/*,.pdf,application/pdf"
+                    onChange={handleFileUpload}
+                    disabled={isUploading}
                     className="hidden"
                   />
                 </label>
@@ -542,7 +557,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </div>
               )}
 
-              {/* Manual URL entry */}
+              {/* Manual URL / Link input */}
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
                 <span className="text-xs font-bold text-slate-800 block">
                   {t('manualAttachment')}
@@ -572,7 +587,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       type="text"
                       value={newAttName}
                       onChange={(e) => setNewAttName(e.target.value)}
-                      placeholder="Ex: ملخص-الدرس.pdf"
+                      placeholder="Ex: P1_Exercices.pdf"
                       className="w-full h-10 px-3 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 outline-none"
                     />
                   </div>

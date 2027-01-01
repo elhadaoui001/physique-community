@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Calendar, Pin, Edit3, Trash2, Layers } from 'lucide-react';
-import { Post } from '../services/postService';
+import { Calendar, Pin, Edit3, Trash2, Layers, FileText, Link as LinkIcon } from 'lucide-react';
+import { Post, Attachment, isPdfAttachment, isImageAttachment } from '../services/postService';
 import FileCard from './FileCard';
 import ImageLightbox from './ImageLightbox';
 import { useLanguage } from '../context/LanguageContext';
@@ -61,13 +61,25 @@ export const PostCard: React.FC<PostCardProps> = ({
 }) => {
   const { language, t } = useLanguage();
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [lightboxItems, setLightboxItems] = useState<Attachment[]>([]);
+  const [activeItemIndex, setActiveItemIndex] = useState(0);
 
-  const imageAttachments = post.attachments.filter((a) => a.type === 'image');
-  const fileAttachments = post.attachments.filter((a) => a.type === 'pdf' || a.type === 'link');
+  // Group attachments cleanly
+  const imageAttachments = post.attachments.filter(isImageAttachment);
+  const pdfAttachments = post.attachments.filter(isPdfAttachment);
+  const linkAttachments = post.attachments.filter(
+    (a) => !isImageAttachment(a) && !isPdfAttachment(a)
+  );
 
-  const openLightboxAt = (index: number) => {
-    setActiveImageIndex(index);
+  const openLightboxForImages = (index: number) => {
+    setLightboxItems(imageAttachments);
+    setActiveItemIndex(index);
+    setLightboxOpen(true);
+  };
+
+  const openLightboxForPdf = (index: number) => {
+    setLightboxItems(pdfAttachments);
+    setActiveItemIndex(index);
     setLightboxOpen(true);
   };
 
@@ -86,7 +98,7 @@ export const PostCard: React.FC<PostCardProps> = ({
 
   return (
     <>
-      <article className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all p-4 sm:p-6 mb-4 sm:mb-6">
+      <article className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:border-slate-300 transition-all p-4 sm:p-6 mb-4 sm:mb-6">
         {/* Header */}
         <div className="flex items-center justify-between gap-3 mb-3.5 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
@@ -150,16 +162,17 @@ export const PostCard: React.FC<PostCardProps> = ({
           {post.title}
         </h2>
 
-        {/* Content with formula parsing */}
+        {/* Content */}
         <ScienceContent content={post.content} />
 
         {/* Attachments Section */}
         {post.attachments && post.attachments.length > 0 && (
-          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-3">
+          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-4">
+            {/* 1. Images Section (Illustrations & Schémas) */}
             {imageAttachments.length > 0 && (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-                  <span className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-1.5 font-bold text-slate-700">
                     <Layers className="w-3.5 h-3.5 text-blue-600" />
                     <span>{t('illustrations')} ({imageAttachments.length})</span>
                   </span>
@@ -170,7 +183,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                   {imageAttachments.map((img, idx) => (
                     <div
                       key={img.id || idx}
-                      onClick={() => openLightboxAt(idx)}
+                      onClick={() => openLightboxForImages(idx)}
                       className="relative rounded-xl overflow-hidden border border-slate-200 cursor-pointer group aspect-4/3 bg-slate-100"
                     >
                       <img
@@ -187,24 +200,55 @@ export const PostCard: React.FC<PostCardProps> = ({
               </div>
             )}
 
-            {fileAttachments.length > 0 && (
-              <div className="flex flex-col gap-2 mt-1">
-                {fileAttachments.map((file, idx) => (
-                  <FileCard key={file.id || idx} attachment={file} />
-                ))}
+            {/* 2. Documents PDF Section */}
+            {pdfAttachments.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                  <FileText className="w-4 h-4 text-rose-600" />
+                  <span>
+                    {language === 'ar' ? 'مستندات PDF' : 'Documents PDF'} ({pdfAttachments.length})
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  {pdfAttachments.map((file, idx) => (
+                    <FileCard
+                      key={file.id || idx}
+                      attachment={file}
+                      onPreview={() => openLightboxForPdf(idx)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 3. External Links Section */}
+            {linkAttachments.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                  <LinkIcon className="w-3.5 h-3.5 text-blue-600" />
+                  <span>{language === 'ar' ? 'روابط ومصادر خارجية' : 'Liens et ressources externes'}</span>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  {linkAttachments.map((file, idx) => (
+                    <FileCard key={file.id || idx} attachment={file} />
+                  ))}
+                </div>
               </div>
             )}
           </div>
         )}
       </article>
 
-      {imageAttachments.length > 0 && (
+      {/* Fullscreen Lightbox / Modal for Images and PDFs */}
+      {lightboxItems.length > 0 && (
         <ImageLightbox
-          images={imageAttachments}
-          currentIndex={activeImageIndex}
+          images={lightboxItems}
+          currentIndex={activeItemIndex}
           isOpen={lightboxOpen}
           onClose={() => setLightboxOpen(false)}
-          onNavigate={(newIndex) => setActiveImageIndex(newIndex)}
+          onNavigate={(newIndex) => setActiveItemIndex(newIndex)}
         />
       )}
     </>

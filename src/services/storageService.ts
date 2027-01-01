@@ -15,7 +15,6 @@ const STORAGE_PUBLIC_URL = import.meta.env.VITE_STORAGE_PUBLIC_URL || '';
 class StorageService {
   /**
    * Compresses an image on the client before upload using HTML5 Canvas.
-   * Reduces multi-megabyte photos to fast, mobile-friendly WebP / JPEG (~120-250KB).
    */
   async compressImage(
     file: File,
@@ -50,9 +49,10 @@ class StorageService {
                 return reject(new Error('Blob generation failed'));
               }
               const kb = (blob.size / 1024).toFixed(1);
-              const sizeFormatted = blob.size > 1024 * 1024
-                ? `${(blob.size / (1024 * 1024)).toFixed(2)} MB`
-                : `${kb} KB`;
+              const sizeFormatted =
+                blob.size > 1024 * 1024
+                  ? `${(blob.size / (1024 * 1024)).toFixed(2)} MB`
+                  : `${kb} KB`;
 
               const dataUrl = canvas.toDataURL(format, quality);
               resolve({ dataUrl, sizeFormatted, blob });
@@ -71,7 +71,9 @@ class StorageService {
 
   async uploadFile(file: File): Promise<UploadResult> {
     const isImage = file.type.startsWith('image/');
-    
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+
+    // 1. Image compression & upload
     if (isImage) {
       const compressed = await this.compressImage(file);
 
@@ -93,7 +95,7 @@ class StorageService {
             };
           }
         } catch {
-          // Fall through to data URL if remote upload is not reachable
+          // Fall through to data URL
         }
       }
 
@@ -105,14 +107,46 @@ class StorageService {
       };
     }
 
+    // 2. PDF Document upload
     const kb = (file.size / 1024).toFixed(1);
-    const size = file.size > 1024 * 1024 ? `${(file.size / (1024 * 1024)).toFixed(2)} MB` : `${kb} KB`;
+    const size =
+      file.size > 1024 * 1024 ? `${(file.size / (1024 * 1024)).toFixed(2)} MB` : `${kb} KB`;
+
+    if (STORAGE_PUBLIC_URL) {
+      try {
+        const formData = new FormData();
+        formData.append('file', file, file.name);
+        const res = await fetch(`${STORAGE_PUBLIC_URL}/upload`, {
+          method: 'POST',
+          body: formData,
+        });
+        if (res.ok) {
+          const json = await res.json();
+          return {
+            url: json.url,
+            name: file.name,
+            size,
+            type: isPdf ? 'pdf' : 'link',
+          };
+        }
+      } catch {
+        // Fall through to Base64
+      }
+    }
+
+    // Persist as Base64 Data URL so local/offline files don't expire like blob: URLs
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
 
     return {
-      url: URL.createObjectURL(file),
+      url: dataUrl,
       name: file.name,
       size,
-      type: file.type.includes('pdf') ? 'pdf' : 'link',
+      type: isPdf ? 'pdf' : 'link',
     };
   }
 }

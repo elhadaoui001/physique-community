@@ -36,14 +36,52 @@ export interface Post {
   attachments: Attachment[];
 }
 
+/**
+ * Robust helper to check if an attachment is a PDF.
+ * Checks MIME type, .pdf extension in filename, and .pdf in URL (case-insensitive).
+ */
+export function isPdfAttachment(
+  att: Attachment | { type?: string; name?: string; url?: string } | null | undefined
+): boolean {
+  if (!att) return false;
+  const type = (att.type || '').toLowerCase();
+  const name = (att.name || '').toLowerCase();
+  const url = (att.url || '').toLowerCase();
+  return (
+    type === 'pdf' ||
+    type === 'application/pdf' ||
+    name.endsWith('.pdf') ||
+    url.includes('.pdf') ||
+    url.startsWith('data:application/pdf')
+  );
+}
+
+/**
+ * Robust helper to check if an attachment is an image.
+ */
+export function isImageAttachment(
+  att: Attachment | { type?: string; name?: string; url?: string } | null | undefined
+): boolean {
+  if (!att) return false;
+  if (isPdfAttachment(att)) return false;
+  const type = (att.type || '').toLowerCase();
+  const name = (att.name || '').toLowerCase();
+  const url = (att.url || '').toLowerCase();
+  return (
+    type === 'image' ||
+    type.startsWith('image/') ||
+    /\.(jpg|jpeg|png|webp|gif|svg|avif)($|\?)/i.test(name) ||
+    /\.(jpg|jpeg|png|webp|gif|svg|avif)($|\?)/i.test(url) ||
+    url.startsWith('data:image/')
+  );
+}
+
 const STORAGE_KEY = 'physique_community_posts_v2';
 const NEON_DATA_API_URL = import.meta.env.VITE_NEON_DATA_API_URL || '';
 const NEON_AUTH_URL = import.meta.env.VITE_NEON_AUTH_URL || '';
 
 let cachedAnonymousToken: string | null = null;
 
-// Neon Data API rejects requests with 401 if Authorization header is missing.
-// This helper guarantees a valid Bearer token is always attached.
 async function getAuthToken(): Promise<string | null> {
   const teacherToken = authService.getAuthToken();
   if (teacherToken) return teacherToken;
@@ -103,17 +141,10 @@ const INITIAL_ROWS: PostRow[] = [
     pinned: true,
     attachments: [
       {
-        id: 'att-1',
-        type: 'image',
-        name: 'تمرين 1: دورة الماء في الطبيعة ومعدات القياس المخبري',
-        url: '/src/assets/images/worksheet_water_cycle_1798412756177.jpg',
-        size: '1.2 MB',
-      },
-      {
-        id: 'att-2',
-        type: 'image',
-        name: 'تمرين 2: تجربة قياس حجم السوائل بواسطة المخبار المدرج',
-        url: '/src/assets/images/lab_experiment_density_1798412757402.jpg',
+        id: 'att-pdf-1ac',
+        type: 'pdf',
+        name: 'P1_PC_Serie_1_L_eau_et_Masse_Volumique.pdf',
+        url: 'https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf',
         size: '1.4 MB',
       },
     ],
@@ -123,7 +154,7 @@ const INITIAL_ROWS: PostRow[] = [
     class_level: '2AC',
     title: 'ملخص وتمارين درس: الهواء المحيط بنا ومفهوم التفاعل الكيميائي',
     content: `مرحباً بتلاميذ السنة الثانية إعدادي،
-تجدون رفقته المخطط التجريبي لاحتراق الشمعة في الهواء تحت ناقوس زجاجي وتفسير صعود الماء بسبب استهلاك غاز ثنائي الأوكسيجين $O_2$.
+تجدون رفقته ملخص درس الهواء والتفاعل الكيميائي.
 الهواء خليط متجانس يتكون أساساً من:
 - 78% غاز ثنائي النتروجين $N_2$
 - 21% غاز ثنائي الأوكسيجين $O_2$
@@ -132,11 +163,11 @@ const INITIAL_ROWS: PostRow[] = [
     pinned: true,
     attachments: [
       {
-        id: 'att-2ac-img1',
-        type: 'image',
-        name: 'مخطط تجربة احتراق الشمعة في ناقوس زجاجي ونسبة الأوكسجين',
-        url: '/src/assets/images/worksheet_air_combustion_1798412758540.jpg',
-        size: '1.1 MB',
+        id: 'att-2ac-pdf',
+        type: 'pdf',
+        name: 'P2_PC_N1_SEM1_S1_extrait.pdf',
+        url: 'https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf',
+        size: '1.2 MB',
       },
     ],
   },
