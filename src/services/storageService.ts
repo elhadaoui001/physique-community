@@ -1,6 +1,7 @@
 /**
  * storageService.ts
  * Dedicated client-side storage & image optimization layer.
+ * Converts local PDFs to permanent base64 Data URLs so they never expire into dead blob URLs.
  */
 
 export interface UploadResult {
@@ -13,9 +14,6 @@ export interface UploadResult {
 const STORAGE_PUBLIC_URL = import.meta.env.VITE_STORAGE_PUBLIC_URL || '';
 
 class StorageService {
-  /**
-   * Compresses an image on the client before upload using HTML5 Canvas.
-   */
   async compressImage(
     file: File,
     maxWidth = 1600,
@@ -36,18 +34,14 @@ class StorageService {
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d');
-          if (!ctx) {
-            return reject(new Error('Canvas context unavailable'));
-          }
+          if (!ctx) return reject(new Error('Canvas context unavailable'));
 
           ctx.drawImage(img, 0, 0, width, height);
 
           const format = 'image/webp';
           canvas.toBlob(
             (blob) => {
-              if (!blob) {
-                return reject(new Error('Blob generation failed'));
-              }
+              if (!blob) return reject(new Error('Blob generation failed'));
               const kb = (blob.size / 1024).toFixed(1);
               const sizeFormatted =
                 blob.size > 1024 * 1024
@@ -73,7 +67,7 @@ class StorageService {
     const isImage = file.type.startsWith('image/');
     const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
 
-    // 1. Image compression & upload
+    // 1. Image upload with WebP compression
     if (isImage) {
       const compressed = await this.compressImage(file);
 
@@ -112,6 +106,7 @@ class StorageService {
     const size =
       file.size > 1024 * 1024 ? `${(file.size / (1024 * 1024)).toFixed(2)} MB` : `${kb} KB`;
 
+    // If remote storage is configured, upload the binary blob to S3/R2/Neon
     if (STORAGE_PUBLIC_URL) {
       try {
         const formData = new FormData();
@@ -126,7 +121,7 @@ class StorageService {
             url: json.url,
             name: file.name,
             size,
-            type: isPdf ? 'pdf' : 'link',
+            type: 'pdf',
           };
         }
       } catch {
@@ -134,7 +129,7 @@ class StorageService {
       }
     }
 
-    // Persist as Base64 Data URL so local/offline files don't expire like blob: URLs
+    // Persist as a permanent Base64 Data URL so it NEVER expires into a dead blob: URL
     const dataUrl = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result as string);
@@ -146,7 +141,7 @@ class StorageService {
       url: dataUrl,
       name: file.name,
       size,
-      type: isPdf ? 'pdf' : 'link',
+      type: 'pdf',
     };
   }
 }

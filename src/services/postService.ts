@@ -36,10 +36,6 @@ export interface Post {
   attachments: Attachment[];
 }
 
-/**
- * Robust helper to check if an attachment is a PDF.
- * Checks MIME type, .pdf extension in filename, and .pdf in URL (case-insensitive).
- */
 export function isPdfAttachment(
   att: Attachment | { type?: string; name?: string; url?: string } | null | undefined
 ): boolean {
@@ -56,9 +52,6 @@ export function isPdfAttachment(
   );
 }
 
-/**
- * Robust helper to check if an attachment is an image.
- */
 export function isImageAttachment(
   att: Attachment | { type?: string; name?: string; url?: string } | null | undefined
 ): boolean {
@@ -74,6 +67,30 @@ export function isImageAttachment(
     /\.(jpg|jpeg|png|webp|gif|svg|avif)($|\?)/i.test(url) ||
     url.startsWith('data:image/')
   );
+}
+
+export function isExpiredBlobUrl(url: string | null | undefined): boolean {
+  if (!url) return true;
+  return url.trim().toLowerCase().startsWith('blob:');
+}
+
+export function dataUrlToBlob(dataUrl: string): Blob | null {
+  try {
+    const parts = dataUrl.split(',');
+    if (parts.length < 2) return null;
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+    const binary = atob(parts[1]);
+    const len = binary.length;
+    const buffer = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      buffer[i] = binary.charCodeAt(i);
+    }
+    return new Blob([buffer], { type: mime });
+  } catch (err) {
+    console.error('Failed to convert base64 data URL to Blob', err);
+    return null;
+  }
 }
 
 const STORAGE_KEY = 'physique_community_posts_v2';

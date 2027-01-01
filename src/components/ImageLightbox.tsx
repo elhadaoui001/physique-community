@@ -1,6 +1,6 @@
-import React, { useEffect, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, Image as ImageIcon } from 'lucide-react';
-import { Attachment, isPdfAttachment } from '../services/postService';
+import React, { useEffect, useCallback, useState, useRef } from 'react';
+import { X, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, Image as ImageIcon, AlertTriangle } from 'lucide-react';
+import { Attachment, isPdfAttachment, isExpiredBlobUrl, dataUrlToBlob } from '../services/postService';
 
 interface ImageLightboxProps {
   images: Attachment[];
@@ -19,6 +19,42 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
 }) => {
   const currentItem = images[currentIndex];
   const isPdf = isPdfAttachment(currentItem);
+  const isDeadBlob = currentItem ? isExpiredBlobUrl(currentItem.url) : false;
+
+  // Holds the fresh Object URL generated exclusively while modal is open
+  const [activeObjectUrl, setActiveObjectUrl] = useState<string | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
+
+  // Generate fresh Object URL for base64 PDFs when modal opens / item changes
+  useEffect(() => {
+    // Revoke previous URL if any when switching items
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+      setActiveObjectUrl(null);
+    }
+
+    if (!isOpen || !currentItem || isDeadBlob) return;
+
+    if (isPdf && currentItem.url.startsWith('data:')) {
+      const blob = dataUrlToBlob(currentItem.url);
+      if (blob) {
+        const freshUrl = URL.createObjectURL(blob);
+        objectUrlRef.current = freshUrl;
+        setActiveObjectUrl(freshUrl);
+      }
+    } else {
+      setActiveObjectUrl(currentItem.url);
+    }
+
+    // Cleanup: revoke ONLY when modal actually closes or item navigates
+    return () => {
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
+        objectUrlRef.current = null;
+      }
+    };
+  }, [isOpen, currentItem, isPdf, isDeadBlob]);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -49,10 +85,17 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
 
   if (!isOpen || !currentItem) return null;
 
+  const resolvedUrl = activeObjectUrl || currentItem.url;
+
   const handleDownload = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (isDeadBlob) {
+      alert(`Le fichier ${currentItem.name} est introuvable car son lien temporaire a expiré.`);
+      return;
+    }
+
     const link = document.createElement('a');
-    link.href = currentItem.url;
+    link.href = resolvedUrl;
     link.download = currentItem.name || (isPdf ? 'document.pdf' : `image-${currentIndex + 1}.jpg`);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -78,10 +121,14 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         <div className="flex items-center gap-3 text-white min-w-0">
           <div
             className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-              isPdf ? 'bg-rose-500/30 text-rose-300' : 'bg-white/10 text-white/80'
+              isDeadBlob
+                ? 'bg-amber-500/30 text-amber-300'
+                : isPdf
+                ? 'bg-rose-500/30 text-rose-300'
+                : 'bg-white/10 text-white/80'
             }`}
           >
-            {isPdf ? <FileText className="w-4 h-4" /> : <ImageIcon className="w-4 h-4" />}
+            {isDeadBlob ? <AlertTriangle className="w-4 h-4" /> : isPdf ? <FileText className="w-4 h-4" /> : <ImageIcon className="w-4 h-4" />}
           </div>
           <div className="flex flex-col min-w-0">
             <span
@@ -100,29 +147,33 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
 
         {/* Actions: Open in new tab + Download + Close */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Open in new tab (crucial for mobile PDF viewing) */}
-          <a
-            href={currentItem.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Ouvrir dans un nouvel onglet"
-            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 transition-all"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Ouvrir</span>
-          </a>
+          {/* Open in new tab (never called on dead blob) */}
+          {isPdf && !isDeadBlob && resolvedUrl && (
+            <a
+              href={resolvedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Ouvrir dans un nouvel onglet"
+              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 transition-all"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Ouvrir</span>
+            </a>
+          )}
 
           {/* Download */}
-          <button
-            type="button"
-            onClick={handleDownload}
-            title="Télécharger"
-            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Télécharger</span>
-          </button>
+          {!isDeadBlob && (
+            <button
+              type="button"
+              onClick={handleDownload}
+              title="Télécharger"
+              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Télécharger</span>
+            </button>
+          )}
 
           {/* Close */}
           <button
@@ -141,14 +192,34 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         className="relative w-full h-full flex items-center justify-center p-3 pt-18 pb-6 sm:p-8 sm:pt-20"
         onClick={(e) => e.stopPropagation()}
       >
-        {isPdf ? (
-          /* PDF Viewer inside iframe */
+        {isDeadBlob ? (
+          /* Dead Blob Warning State */
+          <div className="w-full max-w-md p-6 sm:p-8 bg-white rounded-2xl shadow-2xl text-center space-y-3 animate-in zoom-in-95">
+            <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+              <AlertTriangle className="w-6 h-6" />
+            </div>
+            <h3 className="text-base font-bold text-slate-900">Fichier introuvable</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Le fichier <span className="font-mono font-bold text-slate-800">{currentItem.name}</span> utilisait un lien temporaire qui a expiré.
+            </p>
+            <p className="text-xs text-blue-600 font-semibold bg-blue-50 py-2 px-3 rounded-lg">
+              Veuillez re-téléverser ce PDF depuis le panneau d'administration pour qu'il soit sauvegardé de manière permanente.
+            </p>
+          </div>
+        ) : isPdf ? (
+          /* Live PDF Viewer inside iframe */
           <div className="w-full max-w-4xl h-[78vh] sm:h-[80vh] flex flex-col bg-white rounded-xl shadow-2xl overflow-hidden border border-white/20">
-            <iframe
-              src={currentItem.url}
-              title={currentItem.name || 'Aperçu Document PDF'}
-              className="w-full h-full bg-white rounded-xl"
-            />
+            {resolvedUrl ? (
+              <iframe
+                src={resolvedUrl}
+                title={currentItem.name || 'Aperçu Document PDF'}
+                className="w-full h-full bg-white rounded-xl"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-slate-400 text-sm">
+                Chargement du document PDF...
+              </div>
+            )}
           </div>
         ) : (
           /* Image Viewer */
