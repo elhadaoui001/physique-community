@@ -48,8 +48,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div className="w-full bg-[#FAF9F6] overflow-x-hidden">
-      <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-2 sm:pt-4 pb-8 w-full">
-        {/* Header Hero Section */}
+      {/* Main container with clean left/right mobile padding (never touches screen edges) */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-6 pb-10 w-full">
+        {/* Header Hero Title */}
         <div className="text-center mb-2 sm:mb-3">
           <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
             {t('welcomeLine')}
@@ -66,13 +67,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           />
         </div>
 
-        <p className="text-center text-xs sm:text-sm font-bold text-slate-700 mb-2.5 sm:mb-4">
+        <p className="text-center text-xs sm:text-sm font-bold text-slate-700 mb-3 sm:mb-5">
           {t('chooseLevel')}
         </p>
 
-        {/* 2-Column Grid: Same Dimensions, Taller matching height, side-by-side */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 items-stretch max-w-3xl mx-auto mb-6 sm:mb-8">
-          {/* Card 1: 1AC (Taller matching height with /matter_state.mp4) */}
+        {/* 2-Column Grid: clean gap-3 on mobile and gap-6 on desktop */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 max-w-4xl mx-auto mb-6 sm:mb-8 items-stretch">
+          {/* Card 1: 1AC (with /matter_state.mp4 looping video background) */}
           <div
             onClick={() => onNavigate('/1ac')}
             className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D5E5F7] hover:border-[#4A90D9] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99] min-h-[340px] sm:min-h-[420px] h-full"
@@ -89,7 +90,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
             />
 
-            {/* Content wrapper: flex-col justify-between h-full */}
+            {/* Clear content wrapper */}
             <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between h-full transition-colors group-hover:bg-white/15">
               <div>
                 <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
@@ -101,7 +102,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
 
-                {/* 1AC Title with text shadow */}
+                {/* 1AC Title */}
                 <h2 className="text-sm sm:text-xl font-bold leading-tight mb-0.5 text-[#0D3B34] [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
                   {language === 'ar' ? siteConfig.classDetails['1AC'].nameAr : siteConfig.classDetails['1AC'].nameFr}
                 </h2>
@@ -111,7 +112,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   {language === 'ar' ? siteConfig.classDetails['1AC'].nameFr : siteConfig.classDetails['1AC'].nameAr}
                 </div>
 
-                {/* Clean French Chapter Titles with bg-white/80 */}
+                {/* Clean French Chapter Titles */}
                 <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
                   {CHAPTERS_1AC.map((chap, i) => (
                     <span
@@ -134,7 +135,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Card 2: 2AC (Taller matching height with /reaction-2ac.mp4) */}
+          {/* Card 2: 2AC (with /reaction-2ac.mp4 looping video background) */}
           <div
             onClick={() => onNavigate('/2ac')}
             className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D1EBE5] hover:border-[#3FA796] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99] min-h-[340px] sm:min-h-[420px] h-full"
@@ -151,7 +152,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
             />
 
-            {/* Content wrapper: flex-col justify-between h-full */}
+            {/* Clear content wrapper */}
             <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between h-full transition-colors group-hover:bg-white/15">
               <div>
                 <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
@@ -163,7 +164,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
 
-                {/* 2AC Title with text shadow */}
+                {/* 2AC Title */}
                 <h2 className="text-sm sm:text-xl font-bold leading-tight mb-0.5 text-[#0D3B34] [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
                   {language === 'ar' ? siteConfig.classDetails['2AC'].nameAr : siteConfig.classDetails['2AC'].nameFr}
                 </h2>
@@ -173,7 +174,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   {language === 'ar' ? siteConfig.classDetails['2AC'].nameFr : siteConfig.classDetails['2AC'].nameAr}
                 </div>
 
-                {/* Clean French Chapter Titles with bg-white/80 */}
+                {/* Clean French Chapter Titles */}
                 <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
                   {CHAPTERS_2AC.map((chap, i) => (
                     <span
@@ -198,7 +199,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Classroom Notice */}
-        <div className="max-w-3xl mx-auto p-3 sm:p-4 rounded-2xl bg-white border border-[#E8E5DD] text-xs sm:text-sm text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-start shadow-xs">
+        <div className="max-w-4xl mx-auto p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E8E5DD] text-xs sm:text-sm text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-start shadow-xs">
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-[#4A90D9] shrink-0" />
             <span>{t('studentNotice')}</span>
