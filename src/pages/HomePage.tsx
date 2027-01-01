@@ -206,25 +206,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <span className="text-slate-400 text-[11px] sm:text-xs">{t('instantNotice')}</span>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="w-full border-t border-[#E8E5DD] bg-white/70 py-4 px-4 mt-4">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
-          <div>
-            <span className="font-bold text-slate-800">{siteConfig.brandName}</span>
-            <span className="mx-2">·</span>
-            <span>{t('subject')}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('/admin')}
-            className="text-slate-400 hover:text-slate-700 text-xs underline underline-offset-4 cursor-pointer"
-          >
-            {t('adminArea')}
-          </button>
-        </div>
-      </footer>
     </div>
   );
 };

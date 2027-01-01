@@ -38,7 +38,7 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
   }, [classLevel]);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] flex flex-col justify-between">
+    <div className="w-full bg-[#FAF9F6]">
       <main className="max-w-3xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 w-full">
         {/* Compact Single-Row Class Header Bar */}
         <div className="bg-white rounded-2xl border border-[#E8E5DD] px-3.5 py-2.5 sm:px-4 sm:py-3 mb-4 sm:mb-6 shadow-xs flex items-center justify-between gap-3">
@@ -108,24 +108,6 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
           </div>
         )}
       </main>
-
-      <footer className="w-full border-t border-[#E8E5DD] bg-white/70 py-4 px-4 mt-6">
-        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-800">{siteConfig.brandName}</span>
-            <span>·</span>
-            <span>{classInfo.nameFr}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="text-[#4A90D9] hover:text-blue-800 font-bold cursor-pointer"
-          >
-            {t('backToLevelSelect')}
-          </button>
-        </div>
-      </footer>
     </div>
   );
 };
