@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
+import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import ClassFeedPage from './pages/ClassFeedPage';
 import AdminPage from './pages/AdminPage';
@@ -52,15 +53,19 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-[#FAF9F6] text-slate-800 flex flex-col font-sans">
-        {/* Pass currentPath so Header knows when to show 1AC / 2AC banners */}
+        {/* Persistent Dynamic Header */}
         <Header currentPath={currentPath} onNavigate={navigateTo} />
 
+        {/* Main Content Routed View */}
         <div className="flex-1 w-full bg-[#FAF9F6]">
           {currentPath === '/' && <HomePage onNavigate={navigateTo} />}
           {currentPath === '/1ac' && <ClassFeedPage classLevel="1AC" onNavigate={navigateTo} />}
           {currentPath === '/2ac' && <ClassFeedPage classLevel="2AC" onNavigate={navigateTo} />}
           {currentPath === '/admin' && <AdminPage onNavigate={navigateTo} />}
         </div>
+
+        {/* Global Footer */}
+        <Footer onNavigate={navigateTo} />
       </div>
     </LanguageProvider>
   );

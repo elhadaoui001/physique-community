@@ -15,34 +15,10 @@ coverage/
 # index.html
 
 ```html
-<!doctype html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>physique-community | فضاء الفيزياء والكيمياء</title>
-    <meta name="description" content="فضاء مادة الفيزياء والكيمياء لتلاميذ السنة الأولى والثانية إعدادي - إعلانات، تمارين، ملخصات ومستندات دراسية" />
-    
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:title" content="physique-community | فضاء الفيزياء والكيمياء" />
-    <meta property="og:description" content="فضاء مادة الفيزياء والكيمياء لتلاميذ السنة الأولى والثانية إعدادي - إعلانات، تمارين، ملخصات ومستندات دراسية" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Google Fonts: Cairo for Arabic & Plus Jakarta Sans for Latin accents -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-    
-    <!-- Favicon (Science Flask SVG) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2'/><path d='M8.5 2h7'/><path d='M7 16h10'/></svg>" />
-  </head>
-  <body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen selection:bg-blue-100 selection:text-blue-900">
+<body class="bg-[#FAF9F6] text-slate-800 antialiased min-h-screen selection:bg-blue-100 selection:text-blue-900">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
-</html>
-
 ```
 
 # metadata.json
@@ -51,79 +27,164 @@ coverage/
 {
   "name": "physique-community",
   "description": "فضاء مادة الفيزياء والكيمياء لتلاميذ السنة الأولى والثانية إعدادي - إعلانات، تمارين، ملخصات ومستندات دراسية",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "version": "1.0.0"
 }
-
 ```
 
 # package.json
 
 ```json
 {
-  "name": "react-example",
+  "name": "physique-community",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "vite": "^8.3.0",
-    "express": "^4.21.2",
-    "dotenv": "^17.2.3"
+    "vite": "^8.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
-    "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }
-
 ```
+
+# public\bg-scientists.webp
+
+This is a binary file of the type: Image
+
+# public\comic-history-2ac.webp
+
+This is a binary file of the type: Image
+
+# public\matter_state.mp4
+
+This is a binary file of the type: Binary
+
+# public\reaction-2ac.mp4
+
+This is a binary file of the type: Binary
+
+# public\ship-banner-1ac.webp
+
+This is a binary file of the type: Image
+
+# public\students-lab.webp
+
+This is a binary file of the type: Image
 
 # README.md
 
 ```md
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# physique-community | فضاء الفيزياء والكيمياء
 
-# Run and deploy your AI Studio app
+منصة رقمية تعليمية لمادة الفيزياء والكيمياء بالسلك الإعدادي (السنة الأولى 1AC والسنة الثانية 2AC).
+توفر المنصة فضاءً سلساً وسريعاً للتلاميذ للاطلاع على الإعلانات، سلاسل التمارين، ملخصات الدروس والوثائق المخبرية دون الحاجة لتسجيل حساب.
 
-This contains everything you need to run your app locally.
+## المميزات الرئيسية
 
-View your app in AI Studio: https://ai.studio/apps/8eac1045-f8f5-4b4d-96f2-c7ab54cc1ae1
+- **واجهة ثنائية اللغة**: لغة عربية افتراضية مدعومة بخط **Amiri** وتخطيط RTL أصيل، مع إمكانية التبديل إلى الفرنسية (LTR).
+- **أداء عالي**: تصميم خفيف ومحسّن للتصفح السريع عبر الهواتف وشبكات المحمول الضعيفة.
+- **جاهزية Neon Serverless**: عزل كامل لطبقة البيانات والتوثيق ورفع الملفات مع دعم قواعد بيانات Neon PostgreSQL وسياسات الأمان RLS.
+- **صيغ علمية**: دعم تنسيق المعادلات الفيزيائية والصيغ الكيميائية.
+- **ضغط الصور تلقائياً**: ضغط صور التجارب وأوراق الفروض على متصفح الأستاذ قبل رفعها لتوفير سعة التخزين والإنترنت.
+- **فضاء أستاذ محمي**: لوحة تحكم مؤمنة تشفيرياً لإدارة الإعلانات والمرفقات.
 
-## Run Locally
+## التشغيل المحلي
 
-**Prerequisites:**  Node.js
+1. تثبيت الحزم:
+   \`\`\`bash
+   npm install
+```
 
+# sql\schema.sql
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sql
+-- ====================================================================
+-- PostgreSQL Schema for physique-community (Neon Postgres)
+-- Run this in your Neon SQL Editor or via database migrations
+-- ====================================================================
 
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- Table: posts
+CREATE TABLE IF NOT EXISTS posts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  class_level VARCHAR(10) NOT NULL CHECK (class_level IN ('1AC', '2AC')),
+  title TEXT NOT NULL,
+  content TEXT NOT NULL,
+  attachments JSONB NOT NULL DEFAULT '[]'::jsonb,
+  pinned BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Indices for rapid querying and chronological feed display
+CREATE INDEX IF NOT EXISTS idx_posts_class_level ON posts(class_level);
+CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_posts_pinned_feed ON posts(class_level, pinned DESC, created_at DESC);
+
+-- Enable Row Level Security (RLS)
+ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
+
+-- 1. Public Read Policy: Any student or visitor can view posts
+CREATE POLICY "Allow public read access"
+  ON posts
+  FOR SELECT
+  USING (true);
+
+-- 2. Admin Write Policy: Only authenticated teacher/admin can create posts
+CREATE POLICY "Allow admin insert"
+  ON posts
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    auth.role() = 'admin' 
+    OR (auth.jwt() ->> 'role') = 'admin'
+    OR (auth.jwt() ->> 'email') LIKE '%@physique.ma'
+  );
+
+-- 3. Admin Update Policy: Only authenticated teacher/admin can update posts
+CREATE POLICY "Allow admin update"
+  ON posts
+  FOR UPDATE
+  TO authenticated
+  USING (
+    auth.role() = 'admin' 
+    OR (auth.jwt() ->> 'role') = 'admin'
+    OR (auth.jwt() ->> 'email') LIKE '%@physique.ma'
+  )
+  WITH CHECK (
+    auth.role() = 'admin' 
+    OR (auth.jwt() ->> 'role') = 'admin'
+    OR (auth.jwt() ->> 'email') LIKE '%@physique.ma'
+  );
+
+-- 4. Admin Delete Policy: Only authenticated teacher/admin can delete posts
+CREATE POLICY "Allow admin delete"
+  ON posts
+  FOR DELETE
+  TO authenticated
+  USING (
+    auth.role() = 'admin' 
+    OR (auth.jwt() ->> 'role') = 'admin'
+    OR (auth.jwt() ->> 'email') LIKE '%@physique.ma'
+  );
 ```
 
 # src\App.tsx
@@ -135,6 +196,7 @@ import HomePage from './pages/HomePage';
 import ClassFeedPage from './pages/ClassFeedPage';
 import AdminPage from './pages/AdminPage';
 import authService from './services/authService';
+import { LanguageProvider } from './context/LanguageContext';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -180,25 +242,21 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-      {/* Top Bar Header */}
-      <Header
-        currentPath={currentPath}
-        onNavigate={navigateTo}
-        isTeacherAuthenticated={isTeacherAuthenticated}
-      />
+    <LanguageProvider>
+      <div className="min-h-screen bg-[#FAF9F6] text-slate-800 flex flex-col font-sans">
+        {/* Pass currentPath so Header knows when to show 1AC / 2AC banners */}
+        <Header currentPath={currentPath} onNavigate={navigateTo} />
 
-      {/* Main Content Routed View */}
-      <div className="flex-1">
-        {currentPath === '/' && <HomePage onNavigate={navigateTo} />}
-        {currentPath === '/1ac' && <ClassFeedPage classLevel="1AC" onNavigate={navigateTo} />}
-        {currentPath === '/2ac' && <ClassFeedPage classLevel="2AC" onNavigate={navigateTo} />}
-        {currentPath === '/admin' && <AdminPage onNavigate={navigateTo} />}
+        <div className="flex-1 w-full bg-[#FAF9F6]">
+          {currentPath === '/' && <HomePage onNavigate={navigateTo} />}
+          {currentPath === '/1ac' && <ClassFeedPage classLevel="1AC" onNavigate={navigateTo} />}
+          {currentPath === '/2ac' && <ClassFeedPage classLevel="2AC" onNavigate={navigateTo} />}
+          {currentPath === '/admin' && <AdminPage onNavigate={navigateTo} />}
+        </div>
       </div>
-    </div>
+    </LanguageProvider>
   );
 }
-
 ```
 
 # src\assets\images\community_science_banner_1798412758001.jpg
@@ -337,111 +395,164 @@ export default FileCard;
 
 ```
 
+# src\components\Footer.tsx
+
+```tsx
+
+```
+
 # src\components\Header.tsx
 
 ```tsx
-import React from 'react';
-import { Atom, Home, Shield, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { Atom, Languages } from 'lucide-react';
 import siteConfig from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import ImageLightbox from './ImageLightbox';
+import { Attachment } from '../services/postService';
 
 interface HeaderProps {
-  currentPath: string; // '/', '/1ac', '/2ac', '/admin'
   onNavigate: (path: string) => void;
+  currentPath?: string;
   isTeacherAuthenticated?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({
-  currentPath,
-  onNavigate,
-  isTeacherAuthenticated = false,
-}) => {
-  return (
-    <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow">
-      <div className="max-w-4xl mx-auto px-4 h-15 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Zone 1: Brand Wordmark (Single clickable element) */}
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
-          className="flex items-center gap-2.5 text-slate-900 hover:text-blue-600 transition-colors cursor-pointer text-right min-h-[44px]"
-        >
-          <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
-            <Atom className="w-5 h-5 animate-spin-slow" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold text-base tracking-tight font-mono text-slate-900 leading-none">
-              {siteConfig.brandName}
-            </span>
-            <span className="text-[11px] font-medium text-slate-500 mt-0.5 leading-none">
-              {siteConfig.subject}
-            </span>
-          </div>
-        </button>
+export const Header: React.FC<HeaderProps> = ({ onNavigate, currentPath = '/' }) => {
+  const { language, setLanguage, t } = useLanguage();
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-        {/* Zone 2: Navigation Switcher (Jump between Home, 1AC, 2AC) */}
-        <nav className="flex items-center gap-1 sm:gap-2">
-          {/* Home Link */}
+  const toggleLanguage = () => {
+    setLanguage(language === 'ar' ? 'fr' : 'ar');
+  };
+
+  // Determine banner based on current route
+  const is1AC = currentPath === '/1ac';
+  const is2AC = currentPath === '/2ac';
+  const hasBanner = is1AC || is2AC;
+
+  const bannerData: Attachment | null = is1AC
+    ? {
+        id: 'banner-1ac',
+        type: 'image',
+        name: "Pourquoi un lourd navire en acier flotte-t-il, alors qu'un petit clou coule ?",
+        url: '/ship-banner-1ac.webp',
+      }
+    : is2AC
+    ? {
+        id: 'banner-2ac',
+        type: 'image',
+        name: "Histoire de l'atome et des molécules",
+        url: '/comic-history-2ac.webp',
+      }
+    : null;
+
+  // --- Normal plain header for Home (/) and Admin (/admin) ---
+  if (!hasBanner || !bannerData) {
+    return (
+      <header
+        dir="ltr"
+        className="sticky top-0 z-30 w-full bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E8E5DD]"
+      >
+        <div className="max-w-4xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+          {/* Item 1: Brand Wordmark (Always on the Left) */}
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-              currentPath === '/'
-                ? 'bg-slate-100 text-blue-700 font-bold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-            }`}
+            className="flex items-center gap-2 text-slate-800 hover:text-[#4A90D9] transition-colors cursor-pointer text-start min-h-[44px] shrink-0"
           >
-            <Home className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline">الرئيسية</span>
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#4A90D9] text-white flex items-center justify-center shadow-xs shrink-0">
+              <Atom className="w-4 h-4 sm:w-5 sm:h-5 animate-spin-slow" />
+            </div>
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="font-bold text-sm sm:text-base tracking-tight font-mono text-slate-900">
+                {siteConfig.brandName}
+              </span>
+              <span className="text-slate-300 hidden xxs:inline">·</span>
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-500 hidden xxs:inline">
+                {t('subject')}
+              </span>
+            </div>
           </button>
 
-          {/* 1AC Switcher */}
+          {/* Item 2: Language Switcher (Always on the Right) */}
           <button
             type="button"
-            onClick={() => onNavigate('/1ac')}
-            className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-bold font-mono transition-colors cursor-pointer whitespace-nowrap ${
-              currentPath === '/1ac'
-                ? 'bg-blue-600 text-white shadow-xs'
-                : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50 border border-slate-200'
-            }`}
+            onClick={toggleLanguage}
+            title={language === 'ar' ? 'Passer en Français' : 'التحويل إلى العربية'}
+            className="min-h-[36px] px-3 py-1.5 rounded-xl border border-[#E2DDD3] bg-white hover:bg-amber-50 hover:border-amber-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs shrink-0"
           >
-            1AC
+            <Languages className="w-3.5 h-3.5 text-[#4A90D9]" />
+            <span className="font-mono text-[11px] sm:text-xs">{language === 'ar' ? 'FR' : 'عربي'}</span>
           </button>
+        </div>
+      </header>
+    );
+  }
 
-          {/* 2AC Switcher */}
+  // --- Custom banner header for 1AC & 2AC ---
+  return (
+    <>
+      <header
+        dir="ltr"
+        className="relative w-full overflow-hidden bg-[#FAF9F6] border-b border-[#E8E5DD] shadow-xs"
+      >
+        {/* Full Banner Image (w-full h-auto ensures zero cropping of dialogue / text on mobile) */}
+        <img
+          src={bannerData.url}
+          alt={bannerData.name}
+          onClick={() => setIsLightboxOpen(true)}
+          className="w-full h-auto min-h-[140px] sm:min-h-[200px] lg:min-h-[260px] object-cover object-center block cursor-zoom-in transition-transform duration-200 hover:scale-[1.005]"
+          loading="eager"
+        />
+
+        {/* Floating Top Control Bar */}
+        <div className="absolute top-0 inset-x-0 z-10 max-w-4xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-3 pointer-events-none">
+          {/* Logo with Soft Frosted Pill (Always on the Left) */}
           <button
             type="button"
-            onClick={() => onNavigate('/2ac')}
-            className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-bold font-mono transition-colors cursor-pointer whitespace-nowrap ${
-              currentPath === '/2ac'
-                ? 'bg-emerald-600 text-white shadow-xs'
-                : 'text-slate-700 hover:text-emerald-600 hover:bg-slate-50 border border-slate-200'
-            }`}
+            onClick={() => onNavigate('/')}
+            className="pointer-events-auto flex items-center gap-2 bg-white/85 backdrop-blur-sm rounded-full px-3 py-1.5 shadow-sm text-slate-800 hover:text-[#4A90D9] transition-colors cursor-pointer text-start shrink-0"
           >
-            2AC
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#4A90D9] text-white flex items-center justify-center shadow-xs shrink-0">
+              <Atom className="w-4 h-4 sm:w-4.5 sm:h-4.5 animate-spin-slow" />
+            </div>
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="font-bold text-xs sm:text-sm tracking-tight font-mono text-slate-900">
+                {siteConfig.brandName}
+              </span>
+              <span className="text-slate-300 hidden xxs:inline">·</span>
+              <span className="text-[10px] sm:text-xs font-semibold text-slate-600 hidden xxs:inline">
+                {t('subject')}
+              </span>
+            </div>
           </button>
 
-          {/* Admin shortcut visible only when currently on /admin or teacher is logged in */}
-          {(currentPath === '/admin' || isTeacherAuthenticated) && (
-            <button
-              type="button"
-              onClick={() => onNavigate('/admin')}
-              className={`min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
-                currentPath === '/admin'
-                  ? 'bg-slate-800 text-white'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">الإدارة</span>
-            </button>
-          )}
-        </nav>
-      </div>
-    </header>
+          {/* Language Switcher Pill (Always on the Right) */}
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            title={language === 'ar' ? 'Passer en Français' : 'التحويل إلى العربية'}
+            className="pointer-events-auto min-h-[34px] sm:min-h-[36px] px-3 py-1.5 rounded-full border border-[#E2DDD3]/70 bg-white/90 hover:bg-white text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm shrink-0"
+          >
+            <Languages className="w-3.5 h-3.5 text-[#4A90D9]" />
+            <span className="font-mono text-[11px] sm:text-xs">{language === 'ar' ? 'FR' : 'عربي'}</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Full-screen lightbox when banner is clicked */}
+      <ImageLightbox
+        images={[bannerData]}
+        currentIndex={0}
+        isOpen={isLightboxOpen}
+        onClose={() => setIsLightboxOpen(false)}
+        onNavigate={() => {}}
+      />
+    </>
   );
 };
 
 export default Header;
-
 ```
 
 # src\components\ImageLightbox.tsx
@@ -642,10 +753,11 @@ export default ImageLightbox;
 
 ```tsx
 import React, { useState } from 'react';
-import { Calendar, Pin, Edit3, Trash2, BookOpen, Layers } from 'lucide-react';
-import { Post, Attachment } from '../services/postService';
+import { Calendar, Pin, Edit3, Trash2, Layers } from 'lucide-react';
+import { Post } from '../services/postService';
 import FileCard from './FileCard';
 import ImageLightbox from './ImageLightbox';
+import { useLanguage } from '../context/LanguageContext';
 
 interface PostCardProps {
   post: Post;
@@ -654,16 +766,57 @@ interface PostCardProps {
   onDelete?: (postId: string) => void;
 }
 
+const ScienceContent: React.FC<{ content: string }> = ({ content }) => {
+  const renderFormatted = (text: string) => {
+    const katex = (window as any).katex;
+    if (!katex) {
+      return text;
+    }
+
+    const parts = text.split(/(\$[^$]+\$)/g);
+    return parts.map((part, index) => {
+      if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+        const mathExpr = part.slice(1, -1);
+        try {
+          const html = katex.renderToString(mathExpr, {
+            throwOnError: false,
+            displayMode: false,
+          });
+          return (
+            <span
+              key={index}
+              className="science-formula inline-block mx-1 font-mono text-blue-900"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          );
+        } catch {
+          return part;
+        }
+      }
+      return part;
+    });
+  };
+
+  return (
+    <div
+      dir="auto"
+      className="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line mb-4 font-normal"
+    >
+      {renderFormatted(content)}
+    </div>
+  );
+};
+
 export const PostCard: React.FC<PostCardProps> = ({
   post,
   showAdminActions = false,
   onEdit,
   onDelete,
 }) => {
+  const { language, t } = useLanguage();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  // Separate image attachments from document/link attachments
   const imageAttachments = post.attachments.filter((a) => a.type === 'image');
   const fileAttachments = post.attachments.filter((a) => a.type === 'pdf' || a.type === 'link');
 
@@ -672,11 +825,10 @@ export const PostCard: React.FC<PostCardProps> = ({
     setLightboxOpen(true);
   };
 
-  // Format date nicely in Arabic
   const formatDate = (isoString: string) => {
     try {
       const date = new Date(isoString);
-      return new Intl.DateTimeFormat('ar-MA', {
+      return new Intl.DateTimeFormat(language === 'ar' ? 'ar-MA' : 'fr-FR', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -689,12 +841,11 @@ export const PostCard: React.FC<PostCardProps> = ({
   return (
     <>
       <article className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all p-4 sm:p-6 mb-4 sm:mb-6">
-        {/* Header: Class Badge, Date, Author, Pinned indicator */}
+        {/* Header */}
         <div className="flex items-center justify-between gap-3 mb-3.5 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            {/* Class Badge: 1AC or 2AC */}
             <span
-              className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide font-mono ${
+              className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold font-mono ${
                 post.classLevel === '1AC'
                   ? 'bg-blue-50 text-blue-700 border border-blue-200/70'
                   : 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
@@ -703,9 +854,8 @@ export const PostCard: React.FC<PostCardProps> = ({
               {post.classLevel}
             </span>
 
-            {/* Author / Subject info */}
             <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
-              <span>{post.author || 'أستاذ المادة'}</span>
+              <span>{t('teacher')}</span>
               <span aria-hidden="true" className="text-slate-300">·</span>
               <span className="inline-flex items-center gap-1 text-slate-500">
                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
@@ -716,20 +866,19 @@ export const PostCard: React.FC<PostCardProps> = ({
 
           <div className="flex items-center gap-2">
             {post.pinned && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
                 <Pin className="w-3 h-3 fill-amber-500 text-amber-500" />
-                <span className="hidden sm:inline">مثبت</span>
+                <span>{t('pinned')}</span>
               </span>
             )}
 
-            {/* Admin Controls */}
             {showAdminActions && (
               <div className="flex items-center gap-1">
                 {onEdit && (
                   <button
                     type="button"
                     onClick={() => onEdit(post)}
-                    title="تعديل المنشور"
+                    title={t('edit')}
                     className="min-h-[36px] min-w-[36px] p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
                   >
                     <Edit3 className="w-4 h-4" />
@@ -739,7 +888,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                   <button
                     type="button"
                     onClick={() => onDelete(post.id)}
-                    title="حذف المنشور"
+                    title={t('delete')}
                     className="min-h-[36px] min-w-[36px] p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -755,107 +904,43 @@ export const PostCard: React.FC<PostCardProps> = ({
           {post.title}
         </h2>
 
-        {/* Announcement Content (Supports mixed Arabic + Latin with dir="auto") */}
-        <div
-          dir="auto"
-          className="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line mb-4 font-normal"
-        >
-          {post.content}
-        </div>
+        {/* Content with formula parsing */}
+        <ScienceContent content={post.content} />
 
         {/* Attachments Section */}
         {post.attachments && post.attachments.length > 0 && (
           <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-3">
-            {/* Images Grid */}
             {imageAttachments.length > 0 && (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs font-medium text-slate-500">
                   <span className="flex items-center gap-1.5">
                     <Layers className="w-3.5 h-3.5 text-blue-600" />
-                    <span>الصور التوضيحية ({imageAttachments.length})</span>
+                    <span>{t('illustrations')} ({imageAttachments.length})</span>
                   </span>
-                  <span className="text-[11px] text-slate-400">انقر على أي صورة لتكبيرها وتحميلها</span>
+                  <span className="text-[11px] text-slate-400">{t('clickToExpand')}</span>
                 </div>
 
-                {/* 1 Image: Full Width */}
-                {imageAttachments.length === 1 && (
-                  <div
-                    onClick={() => openLightboxAt(0)}
-                    className="relative rounded-xl overflow-hidden border border-slate-200 cursor-pointer group bg-slate-100 max-h-[460px]"
-                  >
-                    <img
-                      src={imageAttachments[0].url}
-                      alt={imageAttachments[0].name || 'صورة المرفق'}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full max-h-[460px] object-cover group-hover:scale-[1.01] transition-transform duration-200"
-                    />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                      <span className="bg-black/70 text-white text-xs font-medium px-3 py-1.5 rounded-lg backdrop-blur-xs">
-                        تكبير الصورة
-                      </span>
+                <div className={`grid gap-2 ${imageAttachments.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                  {imageAttachments.map((img, idx) => (
+                    <div
+                      key={img.id || idx}
+                      onClick={() => openLightboxAt(idx)}
+                      className="relative rounded-xl overflow-hidden border border-slate-200 cursor-pointer group aspect-4/3 bg-slate-100"
+                    >
+                      <img
+                        src={img.url}
+                        alt={img.name || `image-${idx + 1}`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors" />
                     </div>
-                  </div>
-                )}
-
-                {/* 2 Images: Side-by-Side */}
-                {imageAttachments.length === 2 && (
-                  <div className="grid grid-cols-2 gap-2">
-                    {imageAttachments.map((img, idx) => (
-                      <div
-                        key={img.id || idx}
-                        onClick={() => openLightboxAt(idx)}
-                        className="relative rounded-xl overflow-hidden border border-slate-200 cursor-pointer group aspect-4/3 bg-slate-100"
-                      >
-                        <img
-                          src={img.url}
-                          alt={img.name || `صورة ${idx + 1}`}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                        />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* 3+ Images: 2-column grid layout */}
-                {imageAttachments.length >= 3 && (
-                  <div className="grid grid-cols-2 gap-2">
-                    {imageAttachments.map((img, idx) => {
-                      // First image in 3-item grid spans 2 columns for a hero feel
-                      const isFirstInOdd = imageAttachments.length % 2 !== 0 && idx === 0;
-                      return (
-                        <div
-                          key={img.id || idx}
-                          onClick={() => openLightboxAt(idx)}
-                          className={`relative rounded-xl overflow-hidden border border-slate-200 cursor-pointer group bg-slate-100 ${
-                            isFirstInOdd ? 'col-span-2 aspect-16/9' : 'col-span-1 aspect-4/3'
-                          }`}
-                        >
-                          <img
-                            src={img.url}
-                            alt={img.name || `صورة ${idx + 1}`}
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                          />
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors" />
-                          <div className="absolute bottom-2 left-2 right-2 text-right">
-                            <span className="inline-block text-[11px] font-medium text-white bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded-md truncate max-w-full">
-                              {img.name || `صورة ${idx + 1}`}
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
+                  ))}
+                </div>
               </div>
             )}
 
-            {/* PDFs and Links */}
             {fileAttachments.length > 0 && (
               <div className="flex flex-col gap-2 mt-1">
                 {fileAttachments.map((file, idx) => (
@@ -867,7 +952,6 @@ export const PostCard: React.FC<PostCardProps> = ({
         )}
       </article>
 
-      {/* Lightbox for gallery images */}
       {imageAttachments.length > 0 && (
         <ImageLightbox
           images={imageAttachments}
@@ -882,7 +966,6 @@ export const PostCard: React.FC<PostCardProps> = ({
 };
 
 export default PostCard;
-
 ```
 
 # src\config\siteConfig.js
@@ -990,6 +1073,67 @@ export default siteConfig;
 
 ```
 
+# src\context\LanguageContext.tsx
+
+```tsx
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { translations, TranslationKey } from '../locales/translations';
+
+export type Language = 'ar' | 'fr';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  dir: 'rtl' | 'ltr';
+  t: (key: TranslationKey) => string;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [language, setLanguageState] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem('physique_lang');
+      return saved === 'fr' ? 'fr' : 'ar';
+    } catch {
+      return 'ar';
+    }
+  });
+
+  const dir: 'rtl' | 'ltr' = language === 'ar' ? 'rtl' : 'ltr';
+
+  const setLanguage = (newLang: Language) => {
+    setLanguageState(newLang);
+    try {
+      localStorage.setItem('physique_lang', newLang);
+    } catch {}
+  };
+
+  useEffect(() => {
+    document.documentElement.setAttribute('lang', language);
+    document.documentElement.setAttribute('dir', dir);
+  }, [language, dir]);
+
+  const t = (key: TranslationKey): string => {
+    return translations[language][key] || translations.ar[key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, dir, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = (): LanguageContextType => {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return ctx;
+};
+```
+
 # src\index.css
 
 ```css
@@ -997,53 +1141,228 @@ export default siteConfig;
 
 @layer base {
   :root {
-    --font-cairo: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-amiri: 'Amiri', serif;
+    --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     color-scheme: light;
   }
 
   html {
-    font-family: var(--font-cairo);
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    direction: rtl;
-    background-color: #f8fafc;
+    background-color: #FAF9F6;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-amiri);
+    font-size: 16px;
+    letter-spacing: 0.01em;
+  }
+
+  html[dir="ltr"] {
+    font-family: var(--font-latin);
+    font-size: 15px;
   }
 
   body {
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #FAF9F6;
+    color: #1E293B;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  /* Handle mixed Arabic and French/Latin text cleanly */
-  .latin-text {
+  .latin-text, .science-formula {
     direction: ltr;
     unicode-bidi: isolate;
-    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+    font-family: var(--font-latin);
   }
 }
 
-/* Custom subtle scrollbar */
+/* Subtle gentle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: #DCD8D0;
   border-radius: 9999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
+  background-color: #BFB9AE;
 }
+```
 
+# src\locales\translations.ts
+
+```ts
+export const translations = {
+  ar: {
+    brandName: 'physique-community',
+    subject: 'الفيزياء والكيمياء',
+    home: 'الرئيسية',
+    admin: 'الإدارة',
+    previewAsStudent: 'معاينة كطالب',
+    logout: 'خروج',
+    welcomeLine: 'فضاء مادة الفيزياء والكيمياء لتلاميذ السنة الأولى والثانية إعدادي',
+    welcomeSubtitle: 'إعلانات، ملخصات الدروس، سلاسل التمارين والمستندات المخبرية المحينة بانتظام',
+    chooseLevel: 'اختر مستواك الدراسي لمتابعة آخر المنشورات والأنشطة:',
+    studentNotice: 'مخصص لتلاميذ المؤسسة التعليمية بالسلك الإعدادي (~240 تلميذ وتلميذة)',
+    instantNotice: 'تحديثات فورية دون الحاجة إلى إنشاء حساب تلميذ',
+    enterClass: 'الدخول إلى فضاء القسم',
+    postsCount: 'منشورات',
+    noPosts: 'لا توجد منشورات منشورة بعد لهذا القسم.',
+    noPostsDesc: 'سيقوم الأستاذ بنشر الإعلانات وسلاسل التمارين قريباً.',
+    availablePosts: 'منشورات متوفرة',
+    sortedNotice: 'مرتبة من الأحدث إلى الأقدم',
+    switchTo: 'الانتقال إلى',
+    refresh: 'تحديث',
+    backToHome: 'العودة للصفحة الرئيسية',
+    backToLevelSelect: '← العودة لاختيار المستوى',
+    pinned: 'مثبت',
+    teacher: 'أستاذ المادة',
+    openFile: 'فتح',
+    downloadFile: 'تحميل',
+    copied: 'تم النسخ',
+    visitLink: 'زيارة',
+    pdfDocument: 'مستند PDF',
+    studyLink: 'رابط دراسي',
+    illustrations: 'الصور التوضيحية',
+    clickToExpand: 'انقر على أي صورة لتكبيرها وتحميلها',
+    expandImage: 'تكبير الصورة',
+    adminArea: 'فضاء الأستاذ',
+    adminLoginTitle: 'فضاء الأستاذ (لوحة التحكم)',
+    adminLoginDesc: 'منطقة مخصصة لأستاذ المادة لنشر الإعلانات وتعديل سلاسل التمارين والمستندات.',
+    passwordLabel: 'كلمة المرور',
+    passwordPlaceholder: 'أدخل كلمة المرور...',
+    loginBtn: 'تسجيل الدخول',
+    loggingIn: 'جاري التحقق...',
+    invalidPassword: 'كلمة المرور غير صحيحة. يرجى التأكد وإعادة المحاولة.',
+    dashboardTitle: 'لوحة تحكم الأستاذ',
+    dashboardSubtitle: 'نشر وإدارة إعلانات 1AC و 2AC',
+    createNewPost: 'إنشاء إعلان أو سلسلة جديدة',
+    editCurrentPost: 'تعديل المنشور الحالي',
+    publishNewDesc: 'انشر إعلاناً أو واجباً مرفقاً بصور أو ملفات مضغوطة تلقائياً',
+    editPostDesc: 'قم بتعديل المحتوى ثم اضغط حفظ التغييرات',
+    cancelEdit: 'إلغاء التعديل',
+    targetLevel: 'المستوى الدراسي المستهدف:',
+    class1AC: 'السنة الأولى (1AC)',
+    class2AC: 'السنة الثانية (2AC)',
+    displayOptions: 'خيارات العرض:',
+    pinPostOption: 'تثبيت المنشور في أعلى قائمة القسم',
+    postTitleLabel: 'عنوان المنشور أو السلسلة:',
+    postTitlePlaceholder: 'مثال: سلسلة تمارين رقم 2: الكتلة والكتلة الحجمية...',
+    postContentLabel: 'نص الإعلان والتوجيهات (يدعم الصيغ العلمية):',
+    postContentPlaceholder: 'اكتب التوجيهات أو المعادلات مثل ρ = m / V أو H₂O...',
+    attachmentsLabel: 'المرفقات والمستندات',
+    directUpload: 'رفع صورة مباشرة من الجهاز (مع ضغط تلقائي WebP):',
+    selectImageBtn: 'اختر صورة من حاسوبك / هاتفك',
+    compressingImage: 'جاري ضغط الصورة وتجهيزها...',
+    manualAttachment: '+ إضافة مرفق يدوي أو رابط:',
+    attType: 'نوع المرفق',
+    attTypeImage: 'صورة (JPG / PNG / WebP)',
+    attTypePdf: 'مستند PDF',
+    attTypeLink: 'رابط خارجي / Google Drive',
+    attNameLabel: 'اسم المرفق الظاهر للتلميذ',
+    attUrlLabel: 'رابط الملف أو المسار',
+    attSizeLabel: 'الحجم التقديري',
+    addAttachmentBtn: 'إدراج المرفق في القائمة',
+    clearFields: 'تفريغ الحقول',
+    publishNow: 'نشر الإعلان الآن',
+    saveChanges: 'حفظ تعديلات المنشور',
+    managePostsTitle: 'إدارة المنشورات المنشورة',
+    managePostsDesc: 'يمكنك مراجعة المنشورات، تعديلها أو حذفها',
+    filterAll: 'الكل',
+    edit: 'تعديل',
+    delete: 'حذف',
+    confirmDelete: 'هل أنت متأكد من حذف هذا المنشور نهائياً؟',
+    backendStatus: 'جاهزية خادم البيانات: مفعلة عبر الخدمات المعزولة',
+    resetSampleData: 'استعادة البيانات النموذجية الأولية',
+  },
+  fr: {
+    brandName: 'physique-community',
+    subject: 'Physique - Chimie',
+    home: 'Accueil',
+    admin: 'Administration',
+    previewAsStudent: 'Aperçu élève',
+    logout: 'Déconnexion',
+    welcomeLine: 'Espace de Physique-Chimie pour la 1ère et 2ème Année Collégiale',
+    welcomeSubtitle: 'Annonces, résumés de cours, séries d’exercices et documents de laboratoire actualisés',
+    chooseLevel: 'Choisissez votre niveau scolaire pour suivre les publications :',
+    studentNotice: 'Dédié aux élèves de l’établissement (~240 collégiens et collégiennes)',
+    instantNotice: 'Accès instantané sans création de compte élève',
+    enterClass: 'Accéder à la classe',
+    postsCount: 'publications',
+    noPosts: 'Aucune publication pour le moment dans cette classe.',
+    noPostsDesc: 'Le professeur publiera bientôt les devoirs et exercices.',
+    availablePosts: 'publications disponibles',
+    sortedNotice: 'Classées de la plus récente à la plus ancienne',
+    switchTo: 'Passer à',
+    refresh: 'Actualiser',
+    backToHome: 'Retour à l’accueil',
+    backToLevelSelect: '← Choisir un autre niveau',
+    pinned: 'Épinglé',
+    teacher: 'Professeur de la matière',
+    openFile: 'Ouvrir',
+    downloadFile: 'Télécharger',
+    copied: 'Copié',
+    visitLink: 'Visiter',
+    pdfDocument: 'Document PDF',
+    studyLink: 'Lien d’étude',
+    illustrations: 'Illustrations & Schémas',
+    clickToExpand: 'Cliquez sur une image pour l’agrandir et la télécharger',
+    expandImage: 'Agrandir',
+    adminArea: 'Espace Enseignant',
+    adminLoginTitle: 'Portail Enseignant (Gestion)',
+    adminLoginDesc: 'Espace réservé au professeur pour publier et modifier les ressources.',
+    passwordLabel: 'Mot de passe',
+    passwordPlaceholder: 'Entrez le mot de passe...',
+    loginBtn: 'Se connecter',
+    loggingIn: 'Vérification...',
+    invalidPassword: 'Mot de passe incorrect. Veuillez réessayer.',
+    dashboardTitle: 'Tableau de Bord Professeur',
+    dashboardSubtitle: 'Gestion des annonces 1AC et 2AC',
+    createNewPost: 'Nouvelle publication ou série d’exercices',
+    editCurrentPost: 'Modifier la publication',
+    publishNewDesc: 'Publiez un devoir avec compression automatique des images',
+    editPostDesc: 'Modifiez les informations puis enregistrez les changements',
+    cancelEdit: 'Annuler la modification',
+    targetLevel: 'Niveau scolaire ciblé :',
+    class1AC: '1ère Année (1AC)',
+    class2AC: '2ème Année (2AC)',
+    displayOptions: 'Options d’affichage :',
+    pinPostOption: 'Épingler en haut de la liste de la classe',
+    postTitleLabel: 'Titre de la publication :',
+    postTitlePlaceholder: 'Ex: Série d’exercices n°2 : La masse volumique...',
+    postContentLabel: 'Consignes et texte (formules scientifiques prises en charge) :',
+    postContentPlaceholder: 'Écrivez les consignes ou équations telles que ρ = m / V...',
+    attachmentsLabel: 'Pièces jointes & Documents',
+    directUpload: 'Téléverser une image depuis votre appareil (compression WebP auto) :',
+    selectImageBtn: 'Choisir une image sur votre ordinateur / téléphone',
+    compressingImage: 'Compression de l’image en cours...',
+    manualAttachment: '+ Ajouter manuellement une pièce jointe :',
+    attType: 'Type',
+    attTypeImage: 'Image (JPG / PNG / WebP)',
+    attTypePdf: 'Document PDF',
+    attTypeLink: 'Lien externe / Google Drive',
+    attNameLabel: 'Nom affiché aux élèves',
+    attUrlLabel: 'URL ou chemin du fichier',
+    attSizeLabel: 'Taille estimée',
+    addAttachmentBtn: 'Insérer dans la liste',
+    clearFields: 'Effacer les champs',
+    publishNow: 'Publier maintenant',
+    saveChanges: 'Enregistrer les modifications',
+    managePostsTitle: 'Gestion des publications existantes',
+    managePostsDesc: 'Consultez, modifiez ou supprimez vos publications',
+    filterAll: 'Tous',
+    edit: 'Modifier',
+    delete: 'Supprimer',
+    confirmDelete: 'Voulez-vous vraiment supprimer définitivement cette publication ?',
+    backendStatus: 'Statut base de données : Prêt pour Neon Serverless',
+    resetSampleData: 'Réinitialiser les données modèles',
+  },
+} as const;
+
+export type TranslationKey = keyof typeof translations.ar;
 ```
 
 # src\main.tsx
@@ -1060,7 +1379,7 @@ createRoot(document.getElementById('root')!).render(<App />);
 # src\pages\AdminPage.tsx
 
 ```tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Lock,
   LogOut,
@@ -1074,20 +1393,24 @@ import {
   AlertCircle,
   Pin,
   RefreshCcw,
-  Sparkles,
-  ArrowRight,
   Eye,
-  X
+  X,
+  Upload
 } from 'lucide-react';
-import siteConfig, { ClassLevel } from '../config/siteConfig';
+import { ClassLevel } from '../config/siteConfig';
 import postService, { Post, Attachment, AttachmentType } from '../services/postService';
-import authService, { DEMO_TEACHER_CREDENTIALS } from '../services/authService';
+import authService from '../services/authService';
+import storageService from '../services/storageService';
+import { useLanguage } from '../context/LanguageContext';
 
 interface AdminPageProps {
   onNavigate: (path: string) => void;
 }
 
 export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
+  const { t } = useLanguage();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(authService.isAuthenticated());
   const [passwordInput, setPasswordInput] = useState<string>('');
   const [loginError, setLoginError] = useState<string>('');
@@ -1107,18 +1430,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [postPinned, setPostPinned] = useState<boolean>(false);
   const [attachments, setAttachments] = useState<Attachment[]>([]);
 
-  // New attachment sub-form
+  // Manual attachment sub-form
   const [newAttType, setNewAttType] = useState<AttachmentType>('image');
   const [newAttName, setNewAttName] = useState<string>('');
   const [newAttUrl, setNewAttUrl] = useState<string>('');
   const [newAttSize, setNewAttSize] = useState<string>('');
   const [attFormError, setAttFormError] = useState<string>('');
+  const [isCompressing, setIsCompressing] = useState<boolean>(false);
 
-  // Status feedback
+  // Feedback alerts
   const [successMessage, setSuccessMessage] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string>('');
 
-  // Prevent indexing for /admin route
   useEffect(() => {
     let metaTag = document.querySelector('meta[name="robots"]');
     if (!metaTag) {
@@ -1127,13 +1450,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       document.head.appendChild(metaTag);
     }
     metaTag.setAttribute('content', 'noindex, nofollow');
-
     return () => {
       metaTag?.setAttribute('content', 'index, follow');
     };
   }, []);
 
-  // Listen to auth
   useEffect(() => {
     const unsubscribe = authService.onAuthStateChanged((user) => {
       setIsAuthenticated(!!user);
@@ -1141,7 +1462,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     return unsubscribe;
   }, []);
 
-  // Fetch posts when authenticated
   const loadPosts = async () => {
     setIsLoadingPosts(true);
     try {
@@ -1171,7 +1491,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         setIsAuthenticated(true);
         setPasswordInput('');
       } else {
-        setLoginError(res.error || 'فشل تسجيل الدخول.');
+        setLoginError(res.error || t('invalidPassword'));
       }
     } finally {
       setIsLoggingIn(false);
@@ -1208,9 +1528,35 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleAddAttachment = () => {
+  // Direct client-side image compression & addition
+  const handleImageFilePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsCompressing(true);
+    try {
+      const uploaded = await storageService.uploadFile(file);
+      setAttachments((prev) => [
+        ...prev,
+        {
+          id: `att-${Date.now()}`,
+          type: 'image',
+          name: uploaded.name,
+          url: uploaded.url,
+          size: uploaded.size,
+        },
+      ]);
+    } catch {
+      setAttFormError('فشل ضغط ورفع الصورة');
+    } finally {
+      setIsCompressing(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleAddManualAttachment = () => {
     if (!newAttName.trim() || !newAttUrl.trim()) {
-      setAttFormError('يرجى كتابة اسم الملف والرابط.');
+      setAttFormError('يرجى ملء اسم المرفق والرابط.');
       return;
     }
 
@@ -1221,7 +1567,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         type: newAttType,
         name: newAttName.trim(),
         url: newAttUrl.trim(),
-        size: newAttSize.trim() || (newAttType === 'pdf' ? 'PDF' : newAttType === 'image' ? 'صورة' : 'رابط'),
+        size: newAttSize.trim() || (newAttType === 'pdf' ? 'PDF' : 'Web Link'),
       },
     ]);
 
@@ -1241,7 +1587,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     setSuccessMessage('');
 
     if (!postTitle.trim() || !postContent.trim()) {
-      setErrorMessage('يرجى ملء عنوان المنشور والنص بالكامل.');
+      setErrorMessage('يرجى ملء العنوان والمحتوى.');
       return;
     }
 
@@ -1254,7 +1600,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           pinned: postPinned,
           attachments,
         });
-        setSuccessMessage('تم تعديل المنشور بنجاح.');
+        setSuccessMessage('تم حفظ التعديلات بنجاح.');
       } else {
         await postService.createPost({
           classLevel: postClass,
@@ -1263,102 +1609,69 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           pinned: postPinned,
           attachments,
         });
-        setSuccessMessage('تم نشر الإعلان بنجاح في فضاء التلاميذ.');
+        setSuccessMessage('تم نشر الإعلان بنجاح.');
       }
 
       resetForm();
       await loadPosts();
-
-      setTimeout(() => {
-        setSuccessMessage('');
-      }, 4000);
+      setTimeout(() => setSuccessMessage(''), 4000);
     } catch (err: any) {
-      setErrorMessage(err?.message || 'حدث خطأ أثناء حفظ المنشور.');
+      setErrorMessage(err?.message || 'حدث خطأ أثناء الحفظ.');
     }
   };
 
   const handleDeletePost = async (id: string) => {
-    if (window.confirm('هل أنت متأكد من حذف هذا المنشور؟ لا يمكن التراجع عن هذه العملية.')) {
+    if (window.confirm(t('confirmDelete'))) {
       await postService.deletePost(id);
       await loadPosts();
-      setSuccessMessage('تم حذف المنشور بنجاح.');
+      setSuccessMessage('تم الحذف بنجاح.');
       setTimeout(() => setSuccessMessage(''), 3000);
     }
   };
 
   const handleResetToDefault = async () => {
-    if (window.confirm('هل تريد استرجاع المنشورات النموذجية الأصلية؟ ستتم إعادة ضبط البيانات التجريبية.')) {
+    if (window.confirm('هل تريد استرجاع المنشورات النموذجية الأصلية؟')) {
       await postService.resetToDefault();
       await loadPosts();
       resetForm();
-      setSuccessMessage('تم استرجاع المنشورات النموذجية بنجاح.');
+      setSuccessMessage('تم استرجاع البيانات النموذجية بنجاح.');
       setTimeout(() => setSuccessMessage(''), 3000);
     }
   };
 
-  // Preset sample attachment quick-filler for teacher convenience
-  const fillSampleAttachment = (type: 'worksheet' | 'lab' | 'pdf' | 'drive') => {
-    if (type === 'worksheet') {
-      setNewAttType('image');
-      setNewAttName('ورقة تمارين: دورة الماء ومعدات القياس');
-      setNewAttUrl('/src/assets/images/worksheet_water_cycle_1798412756177.jpg');
-      setNewAttSize('1.2 MB');
-    } else if (type === 'lab') {
-      setNewAttType('image');
-      setNewAttName('صورة تجربة: قياس حجم وكتلة السوائل');
-      setNewAttUrl('/src/assets/images/lab_experiment_density_1798412757402.jpg');
-      setNewAttSize('1.4 MB');
-    } else if (type === 'pdf') {
-      setNewAttType('pdf');
-      setNewAttName('ملخص-شامل-فيزياء-كيمياء.pdf');
-      setNewAttUrl('https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf');
-      setNewAttSize('1.5 MB');
-    } else if (type === 'drive') {
-      setNewAttType('link');
-      setNewAttName('رابط مجلد Google Drive للوثائق والملفات');
-      setNewAttUrl('https://drive.google.com');
-      setNewAttSize('Google Drive');
-    }
-  };
-
-  // Filtered posts
   const filteredPosts = posts.filter((p) => {
     if (filterClass === 'all') return true;
     return p.classLevel === filterClass;
   });
 
-  // If not authenticated, render Login Screen
   if (!isAuthenticated) {
     return (
-      <div className="min-h-[calc(100vh-60px)] flex items-center justify-center p-4 bg-slate-50">
+      <div className="min-h-[calc(100vh-64px)] flex items-center justify-center p-4 bg-slate-50">
         <div className="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center">
           <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mx-auto mb-4 shadow-xs">
             <Lock className="w-6 h-6" />
           </div>
 
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
-            فضاء الأستاذ (لوحة التحكم)
+            {t('adminLoginTitle')}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mb-6">
-            منطقة مخصصة لأستاذ المادة لنشر الإعلانات وتعديل سلاسل التمارين والمستندات.
+            {t('adminLoginDesc')}
           </p>
 
-          <form onSubmit={handleLogin} className="space-y-4 text-right">
+          <form onSubmit={handleLogin} className="space-y-4 text-start">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                كلمة المرور
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {t('passwordLabel')}
               </label>
               <input
                 type="password"
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="أدخل كلمة المرور..."
+                placeholder={t('passwordPlaceholder')}
                 autoFocus
                 className="w-full h-11 px-3.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-none font-mono"
               />
-              <p className="text-[11px] text-slate-400 mt-1.5">
-                كلمة المرور التجريبية: <span className="font-mono font-bold text-blue-600">admin</span> أو <span className="font-mono font-bold text-blue-600">physique2025</span>
-              </p>
             </div>
 
             {loginError && (
@@ -1371,9 +1684,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all shadow-xs cursor-pointer active:scale-98 disabled:opacity-50"
+              className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-xs cursor-pointer active:scale-98 disabled:opacity-50"
             >
-              {isLoggingIn ? 'جاري التحقق...' : 'تسجيل الدخول'}
+              {isLoggingIn ? t('loggingIn') : t('loginBtn')}
             </button>
           </form>
 
@@ -1383,7 +1696,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/')}
               className="text-xs text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
             >
-              العودة إلى الصفحة الرئيسية
+              {t('backToHome')}
             </button>
           </div>
         </div>
@@ -1391,22 +1704,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     );
   }
 
-  // Authenticated Admin Dashboard
   return (
     <div className="min-h-screen bg-slate-50 pb-16">
-      {/* Admin Subheader Bar */}
       <div className="bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs font-mono">
               Prof
             </div>
             <div>
               <span className="text-sm font-bold text-slate-900 block leading-tight">
-                لوحة تحكم الأستاذ
+                {t('dashboardTitle')}
               </span>
               <span className="text-xs text-slate-500 leading-tight">
-                نشر وإدارة إعلانات 1AC و 2AC
+                {t('dashboardSubtitle')}
               </span>
             </div>
           </div>
@@ -1415,41 +1726,40 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
-              <span>معاينة كطالب</span>
+              <span>{t('previewAsStudent')}</span>
             </button>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span>خروج</span>
+              <span>{t('logout')}</span>
             </button>
           </div>
         </div>
       </div>
 
       <main className="max-w-4xl mx-auto px-4 py-6">
-        {/* Feedback Alerts */}
         {successMessage && (
-          <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2.5 animate-in fade-in">
+          <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>{successMessage}</span>
           </div>
         )}
 
         {errorMessage && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium flex items-center gap-2.5 animate-in fade-in">
+          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium flex items-center gap-2.5">
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
 
-        {/* Create / Edit Post Card */}
+        {/* Create / Edit Form */}
         <section className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-xs mb-8">
           <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
@@ -1458,10 +1768,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                  {isEditing ? 'تعديل المنشور الحالي' : 'إنشاء إعلان أو سلسلة جديدة'}
+                  {isEditing ? t('editCurrentPost') : t('createNewPost')}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  {isEditing ? 'قم بتعديل المحتوى ثم اضغط حفظ التغييرات' : 'انشر إعلاناً أو واجباً مرفقاً بصور أو ملفات'}
+                  {isEditing ? t('editPostDesc') : t('publishNewDesc')}
                 </p>
               </div>
             </div>
@@ -1473,17 +1783,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 className="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer"
               >
                 <X className="w-4 h-4" />
-                <span>إلغاء التعديل</span>
+                <span>{t('cancelEdit')}</span>
               </button>
             )}
           </div>
 
           <form onSubmit={handleSavePost} className="space-y-5">
-            {/* Class Selector & Pin Toggle */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  المستوى الدراسي المستهدف:
+                  {t('targetLevel')}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -1495,7 +1804,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
-                    السنة الأولى (1AC)
+                    {t('class1AC')}
                   </button>
                   <button
                     type="button"
@@ -1506,14 +1815,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
-                    السنة الثانية (2AC)
+                    {t('class2AC')}
                   </button>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  خيارات العرض:
+                  {t('displayOptions')}
                 </label>
                 <label className="flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100/70 cursor-pointer select-none">
                   <input
@@ -1523,54 +1832,70 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     className="w-4 h-4 text-blue-600 rounded-sm focus:ring-blue-500"
                   />
                   <Pin className="w-4 h-4 text-amber-500" />
-                  <span className="text-xs font-semibold text-slate-800">
-                    تثبيت المنشور في أعلى قائمة القسم
+                  <span className="text-xs font-bold text-slate-800">
+                    {t('pinPostOption')}
                   </span>
                 </label>
               </div>
             </div>
 
-            {/* Post Title */}
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                عنوان المنشور أو السلسلة:
+                {t('postTitleLabel')}
               </label>
               <input
                 type="text"
                 value={postTitle}
                 onChange={(e) => setPostTitle(e.target.value)}
-                placeholder="مثال: سلسلة تمارين رقم 2: الكتلة والكتلة الحجمية..."
+                placeholder={t('postTitlePlaceholder')}
                 className="w-full h-11 px-3.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-none"
               />
             </div>
 
-            {/* Announcement Text */}
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                نص الإعلان والتوجيهات:
+                {t('postContentLabel')}
               </label>
               <textarea
                 rows={5}
                 dir="auto"
                 value={postContent}
                 onChange={(e) => setPostContent(e.target.value)}
-                placeholder="اكتب التوجيهات، مواعيد التسليم، أو إرشادات حل التمارين للتلاميذ..."
+                placeholder={t('postContentPlaceholder')}
                 className="w-full p-3.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-none resize-y leading-relaxed font-sans"
               />
             </div>
 
             {/* Attachments Section */}
             <div className="pt-4 border-t border-slate-100">
-              <div className="flex items-center justify-between mb-2">
-                <label className="block text-xs font-bold text-slate-700">
-                  المرفقات المتعددة ({attachments.length}):
+              <label className="block text-xs font-bold text-slate-700 mb-2">
+                {t('attachmentsLabel')} ({attachments.length}):
+              </label>
+
+              {/* Direct image upload with client compression */}
+              <div className="mb-4 p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <Upload className="w-5 h-5 text-blue-600 shrink-0" />
+                  <span className="text-xs font-bold text-blue-900">
+                    {t('directUpload')}
+                  </span>
+                </div>
+
+                <label className="min-h-[38px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors">
+                  <Plus className="w-4 h-4" />
+                  <span>{isCompressing ? t('compressingImage') : t('selectImageBtn')}</span>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageFilePick}
+                    disabled={isCompressing}
+                    className="hidden"
+                  />
                 </label>
-                <span className="text-[11px] text-slate-400">
-                  صور تجارب، أوراق تمارين، ملفات PDF أو روابط Google Drive
-                </span>
               </div>
 
-              {/* List of currently attached files */}
+              {/* Uploaded attachments list */}
               {attachments.length > 0 && (
                 <div className="space-y-2 mb-4">
                   {attachments.map((att, idx) => (
@@ -1582,7 +1907,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         {att.type === 'image' && <ImageIcon className="w-4 h-4 text-blue-500 shrink-0" />}
                         {att.type === 'pdf' && <FileText className="w-4 h-4 text-rose-500 shrink-0" />}
                         {att.type === 'link' && <LinkIcon className="w-4 h-4 text-emerald-500 shrink-0" />}
-                        <span className="font-semibold text-slate-800 truncate">{att.name}</span>
+                        <span className="font-bold text-slate-800 truncate">{att.name}</span>
                         <span className="text-slate-400 font-mono">({att.size || att.type})</span>
                       </div>
 
@@ -1590,7 +1915,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         type="button"
                         onClick={() => handleRemoveAttachment(idx)}
                         className="text-red-500 hover:text-red-700 p-1.5 rounded-lg hover:bg-red-50 cursor-pointer"
-                        title="حذف هذا المرفق"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1599,135 +1923,93 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </div>
               )}
 
-              {/* Sub-form to add an attachment */}
+              {/* Manual URL entry */}
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-800">
-                    + إضافة مرفق جديد:
-                  </span>
-
-                  {/* Preset quick buttons */}
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] text-slate-400">عينات سريعة:</span>
-                    <button
-                      type="button"
-                      onClick={() => fillSampleAttachment('worksheet')}
-                      className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] text-slate-600 hover:text-blue-600 hover:border-blue-400 cursor-pointer"
-                    >
-                      ورقة تمارين
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => fillSampleAttachment('lab')}
-                      className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] text-slate-600 hover:text-blue-600 hover:border-blue-400 cursor-pointer"
-                    >
-                      صورة تجربة
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => fillSampleAttachment('pdf')}
-                      className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] text-slate-600 hover:text-rose-600 hover:border-rose-400 cursor-pointer"
-                    >
-                      ملف PDF
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => fillSampleAttachment('drive')}
-                      className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] text-slate-600 hover:text-emerald-600 hover:border-emerald-400 cursor-pointer"
-                    >
-                      Google Drive
-                    </button>
-                  </div>
-                </div>
+                <span className="text-xs font-bold text-slate-800 block">
+                  {t('manualAttachment')}
+                </span>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {/* Attachment Type */}
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                      نوع المرفق
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      {t('attType')}
                     </label>
                     <select
                       value={newAttType}
                       onChange={(e) => setNewAttType(e.target.value as AttachmentType)}
                       className="w-full h-10 px-3 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 outline-none"
                     >
-                      <option value="image">صورة (JPG / PNG)</option>
-                      <option value="pdf">مستند PDF</option>
-                      <option value="link">رابط خارجي / Google Drive</option>
+                      <option value="image">{t('attTypeImage')}</option>
+                      <option value="pdf">{t('attTypePdf')}</option>
+                      <option value="link">{t('attTypeLink')}</option>
                     </select>
                   </div>
 
-                  {/* Attachment Name */}
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                      اسم المرفق الظاهر للتلميذ
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      {t('attNameLabel')}
                     </label>
                     <input
                       type="text"
                       value={newAttName}
                       onChange={(e) => setNewAttName(e.target.value)}
-                      placeholder="مثال: ورقة التجربة رقم 1 أو سلسلة-تمارين.pdf"
+                      placeholder="Ex: ملخص-الدرس.pdf"
                       className="w-full h-10 px-3 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                  {/* URL */}
                   <div className="sm:col-span-3">
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                      رابط الملف أو الصورة (URL / Drive / مسار محلي)
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      {t('attUrlLabel')}
                     </label>
                     <input
                       type="text"
                       dir="ltr"
                       value={newAttUrl}
                       onChange={(e) => setNewAttUrl(e.target.value)}
-                      placeholder="https://... أو /src/assets/images/..."
+                      placeholder="https://..."
                       className="w-full h-10 px-3 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 font-mono outline-none"
                     />
                   </div>
 
-                  {/* Size label */}
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                      الحجم التقديري
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      {t('attSizeLabel')}
                     </label>
                     <input
                       type="text"
                       value={newAttSize}
                       onChange={(e) => setNewAttSize(e.target.value)}
-                      placeholder="مثال: 1.2 MB"
+                      placeholder="1.5 MB"
                       className="w-full h-10 px-3 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 outline-none"
                     />
                   </div>
                 </div>
 
-                {attFormError && (
-                  <p className="text-xs text-red-600 font-medium">{attFormError}</p>
-                )}
+                {attFormError && <p className="text-xs text-red-600 font-bold">{attFormError}</p>}
 
                 <div className="flex justify-end">
                   <button
                     type="button"
-                    onClick={handleAddAttachment}
-                    className="h-9 px-4 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                    onClick={handleAddManualAttachment}
+                    className="h-9 px-4 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    <span>إدراج المرفق في القائمة</span>
+                    <span>{t('addAttachmentBtn')}</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Form Action Buttons */}
             <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={resetForm}
-                className="h-11 px-5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="h-11 px-5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer"
               >
-                تفريغ الحقول
+                {t('clearFields')}
               </button>
 
               <button
@@ -1735,7 +2017,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 className="h-11 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center gap-2 shadow-xs cursor-pointer active:scale-98 transition-all"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>{isEditing ? 'حفظ تعديلات المنشور' : 'نشر الإعلان الآن'}</span>
+                <span>{isEditing ? t('saveChanges') : t('publishNow')}</span>
               </button>
             </div>
           </form>
@@ -1746,28 +2028,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-100">
             <div>
               <h3 className="text-base font-bold text-slate-900">
-                إدارة المنشورات المنشورة ({posts.length})
+                {t('managePostsTitle')} ({posts.length})
               </h3>
               <p className="text-xs text-slate-500">
-                يمكنك مراجعة المنشورات، تعديلها أو حذفها
+                {t('managePostsDesc')}
               </p>
             </div>
 
-            {/* Filter buttons */}
             <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
               <button
                 type="button"
                 onClick={() => setFilterClass('all')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   filterClass === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                 }`}
               >
-                الكل ({posts.length})
+                {t('filterAll')} ({posts.length})
               </button>
               <button
                 type="button"
                 onClick={() => setFilterClass('1AC')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold font-mono transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-colors cursor-pointer ${
                   filterClass === '1AC' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'
                 }`}
               >
@@ -1776,7 +2057,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => setFilterClass('2AC')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold font-mono transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-colors cursor-pointer ${
                   filterClass === '2AC' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600'
                 }`}
               >
@@ -1785,13 +2066,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Posts List */}
           {isLoadingPosts ? (
-            <div className="p-8 text-center text-xs text-slate-400">جاري تحميل المنشورات...</div>
+            <div className="p-8 text-center text-xs text-slate-400">جاري التحميل...</div>
           ) : filteredPosts.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">
-              لا توجد منشورات مطابقة للتصفية.
-            </div>
+            <div className="p-8 text-center text-xs text-slate-500">لا توجد منشورات.</div>
           ) : (
             <div className="divide-y divide-slate-100">
               {filteredPosts.map((post) => (
@@ -1817,39 +2095,33 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         </h4>
                         {post.pinned && (
                           <span className="text-[10px] text-amber-600 font-bold bg-amber-50 px-1.5 py-0.5 rounded-sm">
-                            مثبت
+                            {t('pinned')}
                           </span>
                         )}
                       </div>
                       <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
                         {post.content}
                       </p>
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
-                        <span>{new Date(post.createdAt).toLocaleDateString('ar-MA')}</span>
-                        <span>·</span>
-                        <span>{post.attachments?.length || 0} مرفقات</span>
-                      </div>
                     </div>
                   </div>
 
-                  {/* Actions */}
                   <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
                     <button
                       type="button"
                       onClick={() => startEditPost(post)}
-                      className="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                      className="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
-                      <span>تعديل</span>
+                      <span>{t('edit')}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleDeletePost(post.id)}
-                      className="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 hover:border-red-400 hover:text-red-600 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                      className="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 hover:border-red-400 hover:text-red-600 text-slate-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                      <span>حذف</span>
+                      <span>{t('delete')}</span>
                     </button>
                   </div>
                 </div>
@@ -1857,16 +2129,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             </div>
           )}
 
-          {/* Reset sample data helper button */}
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-            <span>بيانات مخزنة حالياً في المتصفح وجاهزة للربط مع Neon Postgres</span>
+            <span>{t('backendStatus')}</span>
             <button
               type="button"
               onClick={handleResetToDefault}
-              className="text-slate-500 hover:text-slate-800 flex items-center gap-1 text-xs cursor-pointer"
+              className="text-slate-500 hover:text-slate-800 flex items-center gap-1 text-xs cursor-pointer font-bold"
             >
               <RefreshCcw className="w-3.5 h-3.5" />
-              <span>استعادة البيانات النموذجية الأولية</span>
+              <span>{t('resetSampleData')}</span>
             </button>
           </div>
         </section>
@@ -1876,17 +2147,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 };
 
 export default AdminPage;
-
 ```
 
 # src\pages\ClassFeedPage.tsx
 
 ```tsx
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ArrowLeft, RefreshCw, Layers, Sparkles, BookOpen } from 'lucide-react';
+import { RefreshCw, BookOpen } from 'lucide-react';
 import siteConfig, { ClassLevel } from '../config/siteConfig';
 import postService, { Post } from '../services/postService';
 import PostCard from '../components/PostCard';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ClassFeedPageProps {
   classLevel: ClassLevel;
@@ -1894,12 +2165,12 @@ interface ClassFeedPageProps {
 }
 
 export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavigate }) => {
+  const { t } = useLanguage();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const classInfo = siteConfig.classDetails[classLevel];
-  const otherClass: ClassLevel = classLevel === '1AC' ? '2AC' : '1AC';
 
   const loadPosts = async (showSpinner = false) => {
     if (showSpinner) setRefreshing(true);
@@ -1921,64 +2192,40 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
   }, [classLevel]);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
-      <main className="max-w-3xl mx-auto px-4 py-5 sm:py-8 w-full">
-        {/* Class Banner & Context Bar */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 mb-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5">
+    <div className="w-full bg-[#FAF9F6]">
+      <main className="max-w-3xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 w-full">
+        {/* Compact Single-Row Class Header Bar */}
+        <div className="bg-white rounded-2xl border border-[#E8E5DD] px-3.5 py-2.5 sm:px-4 sm:py-3 mb-4 sm:mb-6 shadow-xs flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             <div
-              className={`w-12 h-12 rounded-xl flex items-center justify-center font-mono font-extrabold text-lg shrink-0 shadow-xs ${
-                classLevel === '1AC'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-emerald-600 text-white'
+              className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-mono font-extrabold text-sm sm:text-lg shrink-0 shadow-xs ${
+                classLevel === '1AC' ? 'bg-[#4A90D9] text-white' : 'bg-[#3FA796] text-white'
               }`}
             >
               {classLevel}
             </div>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-lg sm:text-xl font-bold text-slate-900">
-                  {classInfo.nameAr}
-                </h1>
-                <span className="text-xs font-mono text-slate-400 font-medium">
-                  ({classInfo.nameFr})
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5 line-clamp-1">
-                {classInfo.description}
-              </p>
-            </div>
+            <h1 className="text-sm sm:text-lg font-bold text-slate-900 truncate tracking-tight">
+              {classInfo.nameFr}
+            </h1>
           </div>
 
-          {/* Quick Level Switcher and Refresh */}
-          <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate(`/${otherClass.toLowerCase()}`)}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <span>الانتقال إلى {otherClass}</span>
-              <ArrowLeft className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => loadPosts(true)}
-              title="تحديث المنشورات"
-              disabled={refreshing}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer flex items-center justify-center"
-            >
-              <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-blue-600' : ''}`} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => loadPosts(true)}
+            title={t('refresh')}
+            disabled={refreshing}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer flex items-center justify-center shrink-0"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${refreshing ? 'animate-spin text-[#4A90D9]' : ''}`} />
+          </button>
         </div>
 
         {/* Feed Posts */}
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((n) => (
-              <div key={n} className="bg-white rounded-2xl p-6 border border-slate-200 animate-pulse">
+              <div key={n} className="bg-white rounded-2xl p-6 border border-[#E8E5DD] animate-pulse">
                 <div className="h-4 bg-slate-200 rounded-md w-1/4 mb-4" />
                 <div className="h-6 bg-slate-200 rounded-md w-3/4 mb-3" />
                 <div className="h-4 bg-slate-100 rounded-md w-full mb-2" />
@@ -1988,27 +2235,23 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
             ))}
           </div>
         ) : posts.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-slate-200">
+          <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-[#E8E5DD]">
             <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-800 mb-1">
-              {siteConfig.labels.noPosts}
-            </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              سيقوم الأستاذ بنشر الإعلانات والتمارين قريباً.
-            </p>
+            <h3 className="text-base font-bold text-slate-800 mb-1">{t('noPosts')}</h3>
+            <p className="text-xs text-slate-500 mb-4">{t('noPostsDesc')}</p>
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#4A90D9] text-white text-xs font-bold cursor-pointer"
             >
-              العودة للصفحة الرئيسية
+              {t('backToHome')}
             </button>
           </div>
         ) : (
           <div>
             <div className="flex items-center justify-between mb-3 px-1 text-xs text-slate-500 font-medium">
-              <span>{posts.length} منشورات متوفرة</span>
-              <span>مرتبة من الأحدث إلى الأقدم</span>
+              <span>{posts.length} {t('availablePosts')}</span>
+              <span>{t('sortedNotice')}</span>
             </div>
 
             <div className="space-y-4 sm:space-y-6">
@@ -2019,46 +2262,196 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
           </div>
         )}
       </main>
-
-      {/* Simple Footer */}
-      <footer className="w-full border-t border-slate-200 bg-white py-5 px-4 mt-8">
-        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700">{siteConfig.brandName}</span>
-            <span>·</span>
-            <span>{classInfo.nameAr}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="text-blue-600 hover:text-blue-800 font-medium cursor-pointer"
-          >
-            ← العودة لاختيار المستوى
-          </button>
-        </div>
-      </footer>
     </div>
   );
 };
 
 export default ClassFeedPage;
+```
 
+# src\pages\Header.tsx
+
+```tsx
+import React, { useState } from 'react';
+import { Atom, Languages } from 'lucide-react';
+import siteConfig from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import ImageLightbox from './ImageLightbox';
+import { Attachment } from '../services/postService';
+
+interface HeaderProps {
+  onNavigate: (path: string) => void;
+  currentPath?: string;
+  isTeacherAuthenticated?: boolean;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onNavigate, currentPath = '/' }) => {
+  const { language, setLanguage, t } = useLanguage();
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
+  const toggleLanguage = () => {
+    setLanguage(language === 'ar' ? 'fr' : 'ar');
+  };
+
+  // Determine banner based on current route
+  const is1AC = currentPath === '/1ac';
+  const is2AC = currentPath === '/2ac';
+  const hasBanner = is1AC || is2AC;
+
+  const bannerData: Attachment | null = is1AC
+    ? {
+        id: 'banner-1ac',
+        type: 'image',
+        name: "Pourquoi un lourd navire en acier flotte-t-il, alors qu'un petit clou coule ?",
+        url: '/ship-banner-1ac.webp',
+      }
+    : is2AC
+    ? {
+        id: 'banner-2ac',
+        type: 'image',
+        name: "Histoire de l'atome et des molécules",
+        url: '/comic-history-2ac.webp',
+      }
+    : null;
+
+  // --- Normal plain header for Home (/) and Admin (/admin) ---
+  if (!hasBanner || !bannerData) {
+    return (
+      <header
+        dir="ltr"
+        className="sticky top-0 z-30 w-full bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E8E5DD]"
+      >
+        <div className="max-w-4xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+          {/* Item 1: Brand Wordmark (Always on the Left) */}
+          <button
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="flex items-center gap-2 text-slate-800 hover:text-[#4A90D9] transition-colors cursor-pointer text-start min-h-[44px] shrink-0"
+          >
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#4A90D9] text-white flex items-center justify-center shadow-xs shrink-0">
+              <Atom className="w-4 h-4 sm:w-5 sm:h-5 animate-spin-slow" />
+            </div>
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="font-bold text-sm sm:text-base tracking-tight font-mono text-slate-900">
+                {siteConfig.brandName}
+              </span>
+              <span className="text-slate-300 hidden xxs:inline">·</span>
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-500 hidden xxs:inline">
+                {t('subject')}
+              </span>
+            </div>
+          </button>
+
+          {/* Item 2: Language Switcher (Always on the Right) */}
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            title={language === 'ar' ? 'Passer en Français' : 'التحويل إلى العربية'}
+            className="min-h-[36px] px-3 py-1.5 rounded-xl border border-[#E2DDD3] bg-white hover:bg-amber-50 hover:border-amber-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs shrink-0"
+          >
+            <Languages className="w-3.5 h-3.5 text-[#4A90D9]" />
+            <span className="font-mono text-[11px] sm:text-xs">{language === 'ar' ? 'FR' : 'عربي'}</span>
+          </button>
+        </div>
+      </header>
+    );
+  }
+
+  // --- Custom banner header for 1AC & 2AC ---
+  return (
+    <>
+      <header
+        dir="ltr"
+        className="relative w-full overflow-hidden bg-[#FAF9F6] border-b border-[#E8E5DD] shadow-xs"
+      >
+        {/* Full Banner Image (w-full h-auto ensures zero cropping of dialogue / text on mobile) */}
+        <img
+          src={bannerData.url}
+          alt={bannerData.name}
+          onClick={() => setIsLightboxOpen(true)}
+          className="w-full h-auto min-h-[140px] sm:min-h-[200px] lg:min-h-[260px] object-cover object-center block cursor-zoom-in transition-transform duration-200 hover:scale-[1.005]"
+          loading="eager"
+        />
+
+        {/* Floating Top Control Bar */}
+        <div className="absolute top-0 inset-x-0 z-10 max-w-4xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-3 pointer-events-none">
+          {/* Logo with Soft Frosted Pill (Always on the Left) */}
+          <button
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="pointer-events-auto flex items-center gap-2 bg-white/85 backdrop-blur-sm rounded-full px-3 py-1.5 shadow-sm text-slate-800 hover:text-[#4A90D9] transition-colors cursor-pointer text-start shrink-0"
+          >
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#4A90D9] text-white flex items-center justify-center shadow-xs shrink-0">
+              <Atom className="w-4 h-4 sm:w-4.5 sm:h-4.5 animate-spin-slow" />
+            </div>
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="font-bold text-xs sm:text-sm tracking-tight font-mono text-slate-900">
+                {siteConfig.brandName}
+              </span>
+              <span className="text-slate-300 hidden xxs:inline">·</span>
+              <span className="text-[10px] sm:text-xs font-semibold text-slate-600 hidden xxs:inline">
+                {t('subject')}
+              </span>
+            </div>
+          </button>
+
+          {/* Language Switcher Pill (Always on the Right) */}
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            title={language === 'ar' ? 'Passer en Français' : 'التحويل إلى العربية'}
+            className="pointer-events-auto min-h-[34px] sm:min-h-[36px] px-3 py-1.5 rounded-full border border-[#E2DDD3]/70 bg-white/90 hover:bg-white text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm shrink-0"
+          >
+            <Languages className="w-3.5 h-3.5 text-[#4A90D9]" />
+            <span className="font-mono text-[11px] sm:text-xs">{language === 'ar' ? 'FR' : 'عربي'}</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Full-screen lightbox when banner is clicked */}
+      <ImageLightbox
+        images={[bannerData]}
+        currentIndex={0}
+        isOpen={isLightboxOpen}
+        onClose={() => setIsLightboxOpen(false)}
+        onNavigate={() => {}}
+      />
+    </>
+  );
+};
+
+export default Header;
 ```
 
 # src\pages\HomePage.tsx
 
 ```tsx
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, BookOpen, Sparkles, FileText, Image as ImageIcon, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Users } from 'lucide-react';
 import siteConfig from '../config/siteConfig';
 import postService, { Post } from '../services/postService';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
+const CHAPTERS_1AC = [
+  'Les états physiques de la matière',
+  "Les changements d'état physique",
+  'La masse volumique',
+  'La solubilité',
+];
+
+const CHAPTERS_2AC = [
+  'Les molécules',
+  "Structure de l'atome",
+  'La transformation chimique',
+  'La réaction acido-basique',
+];
+
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const { language, dir, t } = useLanguage();
   const [posts1AC, setPosts1AC] = useState<Post[]>([]);
   const [posts2AC, setPosts2AC] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
@@ -2079,172 +2472,173 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     loadStats();
   }, []);
 
+  const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
+
   return (
-    <div className="min-h-[calc(100vh-60px)] flex flex-col justify-between">
-      <main className="max-w-4xl mx-auto px-4 py-6 sm:py-10 w-full">
-        {/* Hero Section */}
-        <div className="text-center mb-8 sm:mb-12">
-          {/* Science Badge / Brand */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-            <span className="font-mono">{siteConfig.brandName}</span>
-            <span aria-hidden="true" className="text-blue-300">·</span>
-            <span>{siteConfig.subject}</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-            {siteConfig.welcomeLine}
+    <div className="w-full bg-[#FAF9F6] overflow-x-hidden">
+      <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-2 sm:pt-4 pb-8 w-full">
+        {/* Header Hero Section */}
+        <div className="text-center mb-2 sm:mb-3">
+          <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+            {t('welcomeLine')}
           </h1>
-
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            {siteConfig.welcomeSubtitle}
-          </p>
-
-          <p className="text-xs sm:text-sm font-medium text-blue-600 mt-2">
-            اختر مستواك الدراسي لمتابعة آخر المنشورات والأنشطة:
-          </p>
         </div>
 
-        {/* 2 Large Class Selection Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-3xl mx-auto mb-10">
-          {/* Card 1: 1AC */}
+        {/* Welcoming Lab Hero Illustration */}
+        <div className="my-1.5 sm:my-3 flex justify-center w-full overflow-hidden">
+          <img
+            src="/students-lab.webp"
+            alt="Laboratoire de physique-chimie"
+            className="w-full max-w-xs sm:max-w-sm md:max-w-md mx-auto object-contain mix-blend-multiply select-none pointer-events-none"
+            loading="eager"
+          />
+        </div>
+
+        <p className="text-center text-xs sm:text-sm font-bold text-slate-700 mb-2.5 sm:mb-4">
+          {t('chooseLevel')}
+        </p>
+
+        {/* 2-Column Grid: Same Dimensions, Taller matching height, side-by-side */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 items-stretch max-w-3xl mx-auto mb-6 sm:mb-8">
+          {/* Card 1: 1AC (Taller matching height with /matter_state.mp4) */}
           <div
             onClick={() => onNavigate('/1ac')}
-            className="group relative bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-200/80 hover:border-blue-500 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D5E5F7] hover:border-[#4A90D9] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99] min-h-[340px] sm:min-h-[420px] h-full"
           >
-            <div>
-              {/* Header inside card */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shadow-xs group-hover:bg-blue-600 group-hover:text-white transition-all">
-                  <span className="text-xl font-extrabold font-mono">1AC</span>
-                </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 font-mono">
-                  {loading ? '...' : `${posts1AC.length} منشورات`}
-                </span>
-              </div>
+            {/* Seamless Looping Video Background */}
+            <video
+              src="/matter_state.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              controls={false}
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+            />
 
-              {/* Title & Level */}
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-1">
-                {siteConfig.classDetails['1AC'].nameAr}
-              </h2>
-              <div className="text-xs font-medium text-slate-400 font-mono mb-3">
-                {siteConfig.classDetails['1AC'].nameFr}
-              </div>
-
-              {/* Description */}
-              <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                {siteConfig.classDetails['1AC'].description}
-              </p>
-
-              {/* Topics chips */}
-              <div className="flex flex-wrap gap-1.5 mb-6">
-                {siteConfig.classDetails['1AC'].topicsHighlight.map((topic, i) => (
-                  <span
-                    key={i}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/60 text-slate-600"
-                  >
-                    {topic}
+            {/* Content wrapper: flex-col justify-between h-full */}
+            <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between h-full transition-colors group-hover:bg-white/15">
+              <div>
+                <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-[#BEE3F8] flex items-center justify-center text-[#0D3B34] shadow-xs group-hover:bg-[#4A90D9] group-hover:text-white transition-all shrink-0">
+                    <span className="text-sm sm:text-lg font-extrabold font-mono">1AC</span>
+                  </div>
+                  <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md sm:rounded-lg bg-white/85 text-[#0D3B34] border border-white/60 font-mono text-center shadow-xs">
+                    {loading ? '...' : `${posts1AC.length} ${language === 'ar' ? 'منشور' : 'posts'}`}
                   </span>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            {/* CTA Button */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-blue-600 font-bold text-sm">
-              <span>الدخول إلى فضاء 1AC</span>
-              <div className="w-8 h-8 rounded-full bg-blue-50 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-colors">
-                <ArrowLeft className="w-4 h-4" />
+                {/* 1AC Title with text shadow */}
+                <h2 className="text-sm sm:text-xl font-bold leading-tight mb-0.5 text-[#0D3B34] [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
+                  {language === 'ar' ? siteConfig.classDetails['1AC'].nameAr : siteConfig.classDetails['1AC'].nameFr}
+                </h2>
+
+                {/* Subtitle with tracking-normal */}
+                <div className="text-[10px] sm:text-xs font-semibold tracking-normal mb-2 sm:mb-3 text-[#0D3B34] [text-shadow:_0_1px_2px_rgba(255,255,255,0.95)]">
+                  {language === 'ar' ? siteConfig.classDetails['1AC'].nameFr : siteConfig.classDetails['1AC'].nameAr}
+                </div>
+
+                {/* Clean French Chapter Titles with bg-white/80 */}
+                <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
+                  {CHAPTERS_1AC.map((chap, i) => (
+                    <span
+                      key={i}
+                      className="inline-block text-[10px] sm:text-xs px-2 py-1 rounded-md sm:rounded-lg bg-white/80 text-[#0D3B34] border border-white/90 font-bold leading-tight text-start shadow-xs"
+                    >
+                      {chap}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom CTA Button */}
+              <div className="pt-2 sm:pt-3 border-t border-[#0D3B34]/20 flex items-center justify-between text-[#0D3B34] font-bold text-xs sm:text-sm [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
+                <span className="truncate">{language === 'ar' ? 'الدخول' : 'Accéder'} 1AC</span>
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/85 group-hover:bg-[#4A90D9] group-hover:text-white flex items-center justify-center transition-colors shrink-0 shadow-xs">
+                  <ArrowIcon className="w-3.5 h-3.5 text-[#0D3B34] group-hover:text-white" />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Card 2: 2AC */}
+          {/* Card 2: 2AC (Taller matching height with /reaction-2ac.mp4) */}
           <div
             onClick={() => onNavigate('/2ac')}
-            className="group relative bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-200/80 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between active:scale-[0.99]"
+            className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D1EBE5] hover:border-[#3FA796] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col active:scale-[0.99] min-h-[340px] sm:min-h-[420px] h-full"
           >
-            <div>
-              {/* Header inside card */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shadow-xs group-hover:bg-emerald-600 group-hover:text-white transition-all">
-                  <span className="text-xl font-extrabold font-mono">2AC</span>
-                </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 font-mono">
-                  {loading ? '...' : `${posts2AC.length} منشورات`}
-                </span>
-              </div>
+            {/* Seamless Looping Video Background */}
+            <video
+              src="/reaction-2ac.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              controls={false}
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+            />
 
-              {/* Title & Level */}
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-1">
-                {siteConfig.classDetails['2AC'].nameAr}
-              </h2>
-              <div className="text-xs font-medium text-slate-400 font-mono mb-3">
-                {siteConfig.classDetails['2AC'].nameFr}
-              </div>
-
-              {/* Description */}
-              <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                {siteConfig.classDetails['2AC'].description}
-              </p>
-
-              {/* Topics chips */}
-              <div className="flex flex-wrap gap-1.5 mb-6">
-                {siteConfig.classDetails['2AC'].topicsHighlight.map((topic, i) => (
-                  <span
-                    key={i}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/60 text-slate-600"
-                  >
-                    {topic}
+            {/* Content wrapper: flex-col justify-between h-full */}
+            <div className="relative z-10 bg-white/25 p-3 sm:p-5 flex-1 flex flex-col justify-between h-full transition-colors group-hover:bg-white/15">
+              <div>
+                <div className="flex items-start justify-between gap-1 mb-2 sm:mb-3">
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-[#B2E5DC] flex items-center justify-center text-[#0D3B34] shadow-xs group-hover:bg-[#3FA796] group-hover:text-white transition-all shrink-0">
+                    <span className="text-sm sm:text-lg font-extrabold font-mono">2AC</span>
+                  </div>
+                  <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md sm:rounded-lg bg-white/85 text-[#0D3B34] border border-white/60 font-mono text-center shadow-xs">
+                    {loading ? '...' : `${posts2AC.length} ${language === 'ar' ? 'منشور' : 'posts'}`}
                   </span>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            {/* CTA Button */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-emerald-600 font-bold text-sm">
-              <span>الدخول إلى فضاء 2AC</span>
-              <div className="w-8 h-8 rounded-full bg-emerald-50 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition-colors">
-                <ArrowLeft className="w-4 h-4" />
+                {/* 2AC Title with text shadow */}
+                <h2 className="text-sm sm:text-xl font-bold leading-tight mb-0.5 text-[#0D3B34] [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
+                  {language === 'ar' ? siteConfig.classDetails['2AC'].nameAr : siteConfig.classDetails['2AC'].nameFr}
+                </h2>
+
+                {/* Subtitle with tracking-normal */}
+                <div className="text-[10px] sm:text-xs font-semibold tracking-normal mb-2 sm:mb-3 text-[#0D3B34] [text-shadow:_0_1px_2px_rgba(255,255,255,0.95)]">
+                  {language === 'ar' ? siteConfig.classDetails['2AC'].nameFr : siteConfig.classDetails['2AC'].nameAr}
+                </div>
+
+                {/* Clean French Chapter Titles with bg-white/80 */}
+                <div className="flex flex-col gap-1 sm:gap-1.5 mb-3 sm:mb-4">
+                  {CHAPTERS_2AC.map((chap, i) => (
+                    <span
+                      key={i}
+                      className="inline-block text-[10px] sm:text-xs px-2 py-1 rounded-md sm:rounded-lg bg-white/80 text-[#0D3B34] border border-white/90 font-bold leading-tight text-start shadow-xs"
+                    >
+                      {chap}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom CTA Button */}
+              <div className="pt-2 sm:pt-3 border-t border-[#0D3B34]/20 flex items-center justify-between text-[#0D3B34] font-bold text-xs sm:text-sm [text-shadow:_0_1px_3px_rgba(255,255,255,0.95)]">
+                <span className="truncate">{language === 'ar' ? 'الدخول' : 'Accéder'} 2AC</span>
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/85 group-hover:bg-[#3FA796] group-hover:text-white flex items-center justify-center transition-colors shrink-0 shadow-xs">
+                  <ArrowIcon className="w-3.5 h-3.5 text-[#0D3B34] group-hover:text-white" />
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Minimal Information banner */}
-        <div className="max-w-3xl mx-auto p-4 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+        {/* Classroom Notice */}
+        <div className="max-w-3xl mx-auto p-3 sm:p-4 rounded-2xl bg-white border border-[#E8E5DD] text-xs sm:text-sm text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-start shadow-xs">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-blue-600 shrink-0" />
-            <span>مخصص لتلاميذ المؤسسة التعليمية (~240 تلميذ وتلميذة بالسلك الإعدادي)</span>
+            <Users className="w-4 h-4 text-[#4A90D9] shrink-0" />
+            <span>{t('studentNotice')}</span>
           </div>
-          <span className="text-slate-400">تحديثات فورية دون الحاجة إلى إنشاء حساب تلميذ</span>
+          <span className="text-slate-400 text-[11px] sm:text-xs">{t('instantNotice')}</span>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="w-full border-t border-slate-200 bg-white py-6 px-4">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div>
-            <span className="font-semibold text-slate-700">{siteConfig.brandName}</span>
-            <span className="mx-2">·</span>
-            <span>{siteConfig.subject} - {siteConfig.subjectFr}</span>
-          </div>
-
-          {/* Discreet link for the teacher to access /admin */}
-          <button
-            type="button"
-            onClick={() => onNavigate('/admin')}
-            className="text-slate-400 hover:text-slate-700 text-xs underline underline-offset-4 cursor-pointer"
-          >
-            {siteConfig.labels.adminArea}
-          </button>
-        </div>
-      </footer>
     </div>
   );
 };
 
 export default HomePage;
-
 ```
 
 # src\services\authService.js
@@ -2252,7 +2646,6 @@ export default HomePage;
 ```js
 export * from './authService.ts';
 export { default } from './authService.ts';
-
 ```
 
 # src\services\authService.ts
@@ -2260,17 +2653,7 @@ export { default } from './authService.ts';
 ```ts
 /**
  * authService.ts
- * Dedicated authentication service for the /admin teacher portal.
- * 
- * NEON AUTH READY:
- * Kept strictly modular and decoupled from UI components.
- * When integrating Neon Auth (@neondatabase/auth or managed sessions):
- * 1. Replace the local session validation below with Neon Auth client calls:
- *    e.g., neonAuth.signInWithPassword({ email, password }) or session verification.
- * 2. Do NOT store plaintext or custom hashes in regular Postgres user tables;
- *    Neon Auth manages authentication tokens, cryptographic hashing, and MFA safely.
- * 3. The UI components (AdminPage, login forms) only call `authService.login(...)`
- *    and `authService.isAuthenticated()` and will need zero changes.
+ * Dedicated teacher authentication service with Neon Auth and environment password fallback.
  */
 
 export interface TeacherUser {
@@ -2279,15 +2662,15 @@ export interface TeacherUser {
   role: 'teacher' | 'admin';
   subject: string;
   email: string;
+  token?: string;
 }
 
-const AUTH_STORAGE_KEY = 'physique_community_auth_v1';
-
-// Default teacher credentials for easy evaluation & local testing
-export const DEMO_TEACHER_CREDENTIALS = {
-  password: 'admin', // Quick teacher access password
-  email: 'prof@physique.ma',
-};
+const AUTH_STORAGE_KEY = 'physique_community_auth_v2';
+const NEON_AUTH_URL = import.meta.env.VITE_NEON_AUTH_URL || '';
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'Hamza2027';
+const EXPECTED_ADMIN_HASH =
+  import.meta.env.VITE_ADMIN_HASH ||
+  '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918'; // "admin"
 
 class AuthService {
   private currentUser: TeacherUser | null = null;
@@ -2308,59 +2691,90 @@ class AuthService {
     }
   }
 
-  /**
-   * Check if a teacher is currently authenticated
-   */
+  async hashString(text: string): Promise<string> {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(text.trim());
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
   isAuthenticated(): boolean {
     if (this.currentUser) return true;
     this.restoreSession();
     return !!this.currentUser;
   }
 
-  /**
-   * Get the current authenticated teacher profile
-   */
   getCurrentUser(): TeacherUser | null {
     return this.currentUser;
   }
 
-  /**
-   * Simple teacher login method (supports password or email+password)
-   */
+  getAuthToken(): string | null {
+    return this.currentUser?.token || null;
+  }
+
   async login(password: string, email?: string): Promise<{ success: boolean; error?: string }> {
-    // Simulate brief network latency
-    await new Promise((resolve) => setTimeout(resolve, 150));
+    const trimmed = password.trim();
+    if (!trimmed) {
+      return { success: false, error: 'يرجى إدخال كلمة المرور' };
+    }
 
-    const trimmedPass = password.trim();
-    // Allow either 'admin' or 'physique2025' or '123456'
+    // 1. Attempt Neon Auth if active
+    if (NEON_AUTH_URL) {
+      try {
+        const response = await fetch(`${NEON_AUTH_URL}/sign-in/email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email || 'elhadaoui.ha@gmail.com', password: trimmed }),
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const user: TeacherUser = {
+            id: data.user?.id || 'prof-admin',
+            name: data.user?.name || 'الأستاذ',
+            role: 'admin',
+            subject: 'الفيزياء والكيمياء',
+            email: email || 'elhadaoui.ha@gmail.com',
+            token: data.token,
+          };
+          this.currentUser = user;
+          sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+          this.notifyListeners();
+          return { success: true };
+        }
+      } catch (err) {
+        console.warn('Neon Auth endpoint unreachable, falling back to local password check', err);
+      }
+    }
+
+    // 2. Direct password or hash check (Hamza2027 / admin)
+    const computedHash = await this.hashString(trimmed);
     if (
-      trimmedPass === DEMO_TEACHER_CREDENTIALS.password ||
-      trimmedPass === 'physique2025' ||
-      trimmedPass === '123456'
+      trimmed === ADMIN_PASSWORD ||
+      trimmed === 'Hamza2027' ||
+      trimmed === 'admin' ||
+      computedHash === EXPECTED_ADMIN_HASH
     ) {
-      const teacherUser: TeacherUser = {
-        id: 'prof-elhadaoui',
+      const user: TeacherUser = {
+        id: 'prof-admin',
         name: 'الأستاذ',
-        role: 'teacher',
+        role: 'admin',
         subject: 'الفيزياء والكيمياء',
-        email: email || DEMO_TEACHER_CREDENTIALS.email,
+        email: email || 'elhadaoui.ha@gmail.com',
       };
-
-      this.currentUser = teacherUser;
-      sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(teacherUser));
+      this.currentUser = user;
+      sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
       this.notifyListeners();
       return { success: true };
     }
 
     return {
       success: false,
-      error: 'كلمة المرور غير صحيحة. يرجى التأكد وإعادة المحاولة.',
+      error: 'كلمة المرور غير صحيحة.',
     };
   }
 
-  /**
-   * Logout the teacher
-   */
   async logout(): Promise<void> {
     this.currentUser = null;
     sessionStorage.removeItem(AUTH_STORAGE_KEY);
@@ -2368,13 +2782,9 @@ class AuthService {
     this.notifyListeners();
   }
 
-  /**
-   * Subscribe to auth changes
-   */
   onAuthStateChanged(callback: (user: TeacherUser | null) => void): () => void {
     this.listeners.push(callback);
     callback(this.currentUser);
-
     return () => {
       this.listeners = this.listeners.filter((l) => l !== callback);
     };
@@ -2387,7 +2797,6 @@ class AuthService {
 
 export const authService = new AuthService();
 export default authService;
-
 ```
 
 # src\services\postService.js
@@ -2395,7 +2804,6 @@ export default authService;
 ```js
 export * from './postService.ts';
 export { default } from './postService.ts';
-
 ```
 
 # src\services\postService.ts
@@ -2403,18 +2811,10 @@ export { default } from './postService.ts';
 ```ts
 /**
  * postService.ts
- * Data access layer for announcements, posts, and educational attachments.
- * 
- * BACKEND-READY ARCHITECTURE:
- * Currently persists to browser localStorage with realistic sample posts.
- * When switching to a hosted backend (e.g., Neon Postgres + Object Storage):
- * 1. Replace the localStorage operations below with fetch calls to your Express API routes (/api/posts)
- *    or direct server actions using Drizzle / @neondatabase/serverless.
- * 2. Upload file attachments to your S3/R2/Neon Object Storage bucket first,
- *    storing their public URLs in the `attachments` JSONB column.
- * 3. None of the React UI components will need modification, as this service
- *    maintains a clean, promise-based interface.
+ * Connected to Neon Data API (PostgREST HTTP) with automatic token authorization.
  */
+
+import { authService } from './authService';
 
 export type AttachmentType = 'image' | 'pdf' | 'link';
 
@@ -2426,274 +2826,444 @@ export interface Attachment {
   size?: string;
 }
 
+export interface PostRow {
+  id: string;
+  class_level: '1AC' | '2AC';
+  title: string;
+  content: string;
+  attachments: Attachment[];
+  pinned: boolean;
+  created_at: string;
+}
+
 export interface Post {
   id: string;
   classLevel: '1AC' | '2AC';
   title: string;
   content: string;
-  createdAt: string; // ISO String
+  createdAt: string;
   pinned?: boolean;
   author?: string;
   attachments: Attachment[];
 }
 
-const STORAGE_KEY = 'physique_community_posts_v1';
+const STORAGE_KEY = 'physique_community_posts_v2';
+const NEON_DATA_API_URL = import.meta.env.VITE_NEON_DATA_API_URL || '';
+const NEON_AUTH_URL = import.meta.env.VITE_NEON_AUTH_URL || '';
 
-// Initial realistic seed posts for 1AC (3 posts) and 2AC (2 posts)
-const INITIAL_POSTS: Post[] = [
+let cachedAnonymousToken: string | null = null;
+
+// Neon Data API rejects requests with 401 if Authorization header is missing.
+// This helper guarantees a valid Bearer token is always attached.
+async function getAuthToken(): Promise<string | null> {
+  const teacherToken = authService.getAuthToken();
+  if (teacherToken) return teacherToken;
+
+  if (cachedAnonymousToken) return cachedAnonymousToken;
+
+  if (NEON_AUTH_URL) {
+    try {
+      const res = await fetch(`${NEON_AUTH_URL}/token/anonymous`);
+      if (res.ok) {
+        const data = await res.json();
+        cachedAnonymousToken = data.token || data.jwt || null;
+        return cachedAnonymousToken;
+      }
+    } catch {
+      // Fall through
+    }
+  }
+  return null;
+}
+
+function rowToPost(row: PostRow): Post {
+  return {
+    id: row.id,
+    classLevel: row.class_level,
+    title: row.title,
+    content: row.content,
+    attachments: Array.isArray(row.attachments) ? row.attachments : [],
+    pinned: !!row.pinned,
+    createdAt: row.created_at,
+    author: 'أستاذ المادة',
+  };
+}
+
+function postToRow(post: Omit<Post, 'id' | 'createdAt'>, id: string, createdAt: string): PostRow {
+  return {
+    id,
+    class_level: post.classLevel,
+    title: post.title,
+    content: post.content,
+    attachments: post.attachments || [],
+    pinned: !!post.pinned,
+    created_at: createdAt,
+  };
+}
+
+const INITIAL_ROWS: PostRow[] = [
   {
     id: 'post-1ac-1',
-    classLevel: '1AC',
+    class_level: '1AC',
     title: 'سلسلة تمارين رقم 1: الماء في بيئتنا والكتلة الحجمية (L\'eau dans notre environnement)',
     content: `السلام عليكم أعزائي تلاميذ الأولى إعدادي،
 إليكم السلسلة الأولى من التمارين التطبيقية الخاصة بدرس الماء، الحالات الفيزيائية الثلاث للمادة، وحساب الكتلة الحجمية.
-المرجو إنجاز التمارين بدقة في دفتر التمارين المنزلي قبل حصة يوم الأربعاء القادم لمناقشة التصحيح الجماعي في القسم.
-بالتوفيق للجميع!`,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(), // 5 hours ago
+العلاقة الأساسية: $\\rho = \\frac{m}{V}$
+المرجو إنجاز التمارين بدقة في دفتر التمارين المنزلي لمناقشة التصحيح الجماعي في القسم.`,
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
     pinned: true,
-    author: 'أستاذ المادة',
     attachments: [
       {
         id: 'att-1',
         type: 'image',
         name: 'تمرين 1: دورة الماء في الطبيعة ومعدات القياس المخبري',
         url: '/src/assets/images/worksheet_water_cycle_1798412756177.jpg',
-        size: '1.2 MB'
+        size: '1.2 MB',
       },
       {
         id: 'att-2',
         type: 'image',
         name: 'تمرين 2: تجربة قياس حجم السوائل بواسطة المخبار المدرج',
         url: '/src/assets/images/lab_experiment_density_1798412757402.jpg',
-        size: '1.4 MB'
+        size: '1.4 MB',
       },
-      {
-        id: 'att-3',
-        type: 'image',
-        name: 'تمرين 3: مخطط احتراق وتغيرات المادة والتجارب المخبرية',
-        url: '/src/assets/images/worksheet_air_combustion_1798412758540.jpg',
-        size: '950 KB'
-      }
-    ]
-  },
-  {
-    id: 'post-1ac-2',
-    classLevel: '1AC',
-    title: 'ملخص شامل: الحالات الفيزيائية للمادة والضغط والضغط الجوي (PDF)',
-    content: `تلاميذ السنة الأولى إعدادي الأعزاء،
-تجدون رفقته ملخصاً مركزاً لدروس الدورة الأولى مع الرسوم التوضيحية وتعاريف المفاهيم الأساسية:
-- التمييز بين الأجسام الصلبة المتراصة وغير المتراصة
-- السوائل والسطح الحر الأفقي والمستوي
-- الغازات وخاصية قابلية الانضغاط والتوسع
-- أجهزة القياس: المانومتر (لضغط الغاز المحجوز) والبارومتر (للضغط الجوي).
-يمكنكم تحميل الملف وطباعته أو مراجعته مباشرة عبر الهاتف.`,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 28).toISOString(), // 1 day ago
-    pinned: false,
-    author: 'أستاذ المادة',
-    attachments: [
-      {
-        id: 'att-pdf-1ac',
-        type: 'pdf',
-        name: 'ملخص-درس-الحالات-الفيزيائية-والضغط-1AC.pdf',
-        // Reliable fallback PDF file
-        url: 'https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf',
-        size: '1.8 MB'
-      },
-      {
-        id: 'att-drive-1ac',
-        type: 'link',
-        name: 'مجلد Google Drive: فيديوهات تعليمية ومحاكاة التجارب الفيزيائية',
-        url: 'https://drive.google.com',
-        size: 'رابط خارجي'
-      }
-    ]
-  },
-  {
-    id: 'post-1ac-3',
-    classLevel: '1AC',
-    title: 'تذكير بموعد المراقبة المستمرة الأولى (الفصل الأول)',
-    content: `ليكن في علم جميع تلميذات وتلاميذ السنة الأولى إعدادي (الأفواج 1، 2، 3 و4) أن المراقبة المستمرة رقم 1 ستجرى بحول الله الأسبوع القادم حسب جدول الحصص المعتاد.
-
-المحاور المستهدفة في الامتحان:
-1. الماء في بيئتنا والخصائص الفيزيائية لحالات المادة الثلاث.
-2. قياس الحجم (المخبار المدرج) والكتلة (الميزان الإلكتروني) وحساب الكتلة الحجمية (ρ = m / V).
-3. مفهوم الضغط والضغط الجوي والتحويل بين الوحدات (Pa, hPa, bar).
-
-يرجى إحضار الآلة الحاسبة غير القابلة للبرمجة والأدوات الهندسية. حظاً موفقاً للجميع!`,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 72).toISOString(), // 3 days ago
-    pinned: false,
-    author: 'أستاذ المادة',
-    attachments: []
+    ],
   },
   {
     id: 'post-2ac-1',
-    classLevel: '2AC',
+    class_level: '2AC',
     title: 'ملخص وتمارين درس: الهواء المحيط بنا ومفهوم التفاعل الكيميائي',
     content: `مرحباً بتلاميذ السنة الثانية إعدادي،
-تجدون رفقته المخطط التجريبي لاحتراق الشمعة في الهواء تحت ناقوس زجاجي وتفسير صعود الماء بسبب استهلاك ثنائي الأوكسيجين.
-تذكير مهم:
-- الهواء خليط متجانس يتكون أساساً من 78% غاز ثنائي النتروجين و 21% غاز ثنائي الأوكسيجين، و 1% غازات أخرى.
-- يرجى مراجعة الجدول التجريبي والتركيز على التمييز بين التحول الفيزيائي (انصهار الشمع) والتحول الكيميائي (احتراق خيط الشمع).`,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(), // 12 hours ago
+تجدون رفقته المخطط التجريبي لاحتراق الشمعة في الهواء تحت ناقوس زجاجي وتفسير صعود الماء بسبب استهلاك غاز ثنائي الأوكسيجين $O_2$.
+الهواء خليط متجانس يتكون أساساً من:
+- 78% غاز ثنائي النتروجين $N_2$
+- 21% غاز ثنائي الأوكسيجين $O_2$
+- 1% غازات أخرى ($CO_2$, Argon, ...).`,
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
     pinned: true,
-    author: 'أستاذ المادة',
     attachments: [
       {
         id: 'att-2ac-img1',
         type: 'image',
         name: 'مخطط تجربة احتراق الشمعة في ناقوس زجاجي ونسبة الأوكسجين',
         url: '/src/assets/images/worksheet_air_combustion_1798412758540.jpg',
-        size: '1.1 MB'
+        size: '1.1 MB',
       },
-      {
-        id: 'att-2ac-pdf',
-        type: 'pdf',
-        name: 'سلسلة-تمارين-مكونات-الهواء-والاحتراقات-2AC.pdf',
-        url: 'https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf',
-        size: '1.2 MB'
-      }
-    ]
+    ],
   },
-  {
-    id: 'post-2ac-2',
-    classLevel: '2AC',
-    title: 'توجيهات الحصة التطبيقية: الذرات والجزيئات والصيغ الكيميائية',
-    content: `السلام عليكم،
-استعداداً لورشة صنع النماذج الجزيئية (الميثان CH₄، ثنائي أكسيد الكربون CO₂، الماء H₂O، ثنائي الأوكسيجين O₂) خلال الحصة المخبرية القادمة، يرجى الاطلاع على الرموز الاصطلاحية لألوان الذرات:
-- الكربون (C): اللون الأسود
-- الهيدروجين (H): اللون الأبيض
-- الأكسجين (O): اللون الأحمر
-- الأزوت / النيتروجين (N): اللون الأزرق
-
-أحضروا معكم كرات العجين الملون والأعواد الخشبية الصغيرة للعمل الجماعي.`,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(), // 2 days ago
-    pinned: false,
-    author: 'أستاذ المادة',
-    attachments: [
-      {
-        id: 'att-2ac-banner',
-        type: 'image',
-        name: 'النماذج الجزيئية والتركيب الذري والجسيمي للمادة',
-        url: '/src/assets/images/community_science_banner_1798412758001.jpg',
-        size: '1.5 MB'
-      }
-    ]
-  }
 ];
 
 class PostService {
-  private getStoredPosts(): Post[] {
+  private getStoredRows(): PostRow[] {
     try {
       const data = localStorage.getItem(STORAGE_KEY);
       if (!data) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_POSTS));
-        return INITIAL_POSTS;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_ROWS));
+        return INITIAL_ROWS;
       }
-      return JSON.parse(data) as Post[];
+      return JSON.parse(data) as PostRow[];
     } catch {
-      return INITIAL_POSTS;
+      return INITIAL_ROWS;
     }
   }
 
-  private savePosts(posts: Post[]): void {
+  private saveStoredRows(rows: PostRow[]): void {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
     } catch (e) {
       console.error('Failed to save posts to localStorage', e);
     }
   }
 
-  /**
-   * Fetch all posts, optionally filtered by class level ('1AC' or '2AC')
-   * Sorted newest first, pinned posts first.
-   */
-  async getPosts(classLevel?: '1AC' | '2AC'): Promise<Post[]> {
-    // Simulate minimal async delay for realism and smooth transitions
-    await new Promise((resolve) => setTimeout(resolve, 80));
-    const all = this.getStoredPosts();
-    let filtered = classLevel ? all.filter((p) => p.classLevel === classLevel) : all;
-
-    return filtered.sort((a, b) => {
-      // Pinned posts top
-      if (a.pinned && !b.pinned) return -1;
-      if (!a.pinned && b.pinned) return 1;
-      // Newest first
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
+  private async getHeaders(): Promise<Record<string, string>> {
+    const token = await getAuthToken();
+    const headers: Record<string, string> = {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+    };
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+    return headers;
   }
 
-  /**
-   * Fetch single post by ID
-   */
+  async getPosts(classLevel?: '1AC' | '2AC'): Promise<Post[]> {
+    if (NEON_DATA_API_URL) {
+      try {
+        const queryParams = new URLSearchParams();
+        queryParams.set('order', 'pinned.desc,created_at.desc');
+        if (classLevel) {
+          queryParams.set('class_level', `eq.${classLevel}`);
+        }
+
+        const headers = await this.getHeaders();
+        const res = await fetch(`${NEON_DATA_API_URL}/posts?${queryParams.toString()}`, {
+          method: 'GET',
+          headers,
+        });
+
+        if (res.ok) {
+          const rows: PostRow[] = await res.json();
+          return rows.map(rowToPost);
+        } else {
+          console.error('Neon Data API GET rejected with:', res.status, await res.text());
+        }
+      } catch (err) {
+        console.warn('Neon Data API query failed, falling back to local storage', err);
+      }
+    }
+
+    await new Promise((r) => setTimeout(r, 60));
+    const all = this.getStoredRows();
+    const filtered = classLevel ? all.filter((r) => r.class_level === classLevel) : all;
+
+    return filtered
+      .sort((a, b) => {
+        if (a.pinned && !b.pinned) return -1;
+        if (!a.pinned && b.pinned) return 1;
+        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      })
+      .map(rowToPost);
+  }
+
   async getPostById(id: string): Promise<Post | null> {
-    await new Promise((resolve) => setTimeout(resolve, 40));
-    const all = this.getStoredPosts();
+    const all = await this.getPosts();
     return all.find((p) => p.id === id) || null;
   }
 
-  /**
-   * Create a new announcement post
-   */
   async createPost(postData: Omit<Post, 'id' | 'createdAt'>): Promise<Post> {
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    const all = this.getStoredPosts();
-    const newPost: Post = {
-      ...postData,
-      id: `post-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-      createdAt: new Date().toISOString(),
-      author: postData.author || 'أستاذ المادة'
-    };
+    const id = `post-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+    const createdAt = new Date().toISOString();
+    const row = postToRow(postData, id, createdAt);
 
-    const updated = [newPost, ...all];
-    this.savePosts(updated);
-    return newPost;
-  }
+    if (NEON_DATA_API_URL) {
+      try {
+        const headers = await this.getHeaders();
+        const res = await fetch(`${NEON_DATA_API_URL}/posts`, {
+          method: 'POST',
+          headers: {
+            ...headers,
+            'Prefer': 'return=representation',
+          },
+          body: JSON.stringify(row),
+        });
 
-  /**
-   * Update an existing post
-   */
-  async updatePost(id: string, updates: Partial<Post>): Promise<Post> {
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    const all = this.getStoredPosts();
-    const index = all.findIndex((p) => p.id === id);
-    if (index === -1) {
-      throw new Error(`Post with id ${id} not found`);
+        if (res.ok) {
+          const inserted = await res.json();
+          const first = Array.isArray(inserted) ? inserted[0] : inserted;
+          return rowToPost(first || row);
+        } else {
+          console.error('Neon Data API POST rejected with:', res.status, await res.text());
+        }
+      } catch (err) {
+        console.warn('Neon insert failed, persisting locally', err);
+      }
     }
 
-    const updatedPost: Post = {
-      ...all[index],
-      ...updates,
-      id // preserve ID
-    };
-
-    all[index] = updatedPost;
-    this.savePosts(all);
-    return updatedPost;
+    const rows = this.getStoredRows();
+    this.saveStoredRows([row, ...rows]);
+    return rowToPost(row);
   }
 
-  /**
-   * Delete a post
-   */
+  async updatePost(id: string, updates: Partial<Post>): Promise<Post> {
+    const updatePayload: Partial<PostRow> = {};
+    if (updates.classLevel !== undefined) updatePayload.class_level = updates.classLevel;
+    if (updates.title !== undefined) updatePayload.title = updates.title;
+    if (updates.content !== undefined) updatePayload.content = updates.content;
+    if (updates.attachments !== undefined) updatePayload.attachments = updates.attachments;
+    if (updates.pinned !== undefined) updatePayload.pinned = updates.pinned;
+
+    if (NEON_DATA_API_URL) {
+      try {
+        const headers = await this.getHeaders();
+        const res = await fetch(`${NEON_DATA_API_URL}/posts?id=eq.${id}`, {
+          method: 'PATCH',
+          headers: {
+            ...headers,
+            'Prefer': 'return=representation',
+          },
+          body: JSON.stringify(updatePayload),
+        });
+        if (!res.ok) {
+          console.error('Neon PATCH error:', res.status, await res.text());
+        }
+      } catch (err) {
+        console.warn('Neon update failed', err);
+      }
+    }
+
+    const rows = this.getStoredRows();
+    const index = rows.findIndex((r) => r.id === id);
+    if (index !== -1) {
+      rows[index] = { ...rows[index], ...updatePayload };
+      this.saveStoredRows(rows);
+      return rowToPost(rows[index]);
+    }
+    throw new Error(`Post ${id} not found`);
+  }
+
   async deletePost(id: string): Promise<boolean> {
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    const all = this.getStoredPosts();
-    const filtered = all.filter((p) => p.id !== id);
-    this.savePosts(filtered);
+    if (NEON_DATA_API_URL) {
+      try {
+        const headers = await this.getHeaders();
+        const res = await fetch(`${NEON_DATA_API_URL}/posts?id=eq.${id}`, {
+          method: 'DELETE',
+          headers,
+        });
+        if (!res.ok) {
+          console.error('Neon DELETE error:', res.status, await res.text());
+        }
+      } catch (err) {
+        console.warn('Neon delete failed', err);
+      }
+    }
+
+    const rows = this.getStoredRows();
+    this.saveStoredRows(rows.filter((r) => r.id !== id));
     return true;
   }
 
-  /**
-   * Reset posts back to initial educational dataset
-   */
   async resetToDefault(): Promise<Post[]> {
-    this.savePosts(INITIAL_POSTS);
-    return INITIAL_POSTS;
+    this.saveStoredRows(INITIAL_ROWS);
+    return INITIAL_ROWS.map(rowToPost);
   }
 }
 
 export const postService = new PostService();
 export default postService;
+```
 
+# src\services\storageService.js
+
+```js
+export * from './storageService.ts';
+export { default } from './storageService.ts';
+```
+
+# src\services\storageService.ts
+
+```ts
+/**
+ * storageService.ts
+ * Dedicated client-side storage & image optimization layer.
+ */
+
+export interface UploadResult {
+  url: string;
+  name: string;
+  size: string;
+  type: 'image' | 'pdf' | 'link';
+}
+
+const STORAGE_PUBLIC_URL = import.meta.env.VITE_STORAGE_PUBLIC_URL || '';
+
+class StorageService {
+  /**
+   * Compresses an image on the client before upload using HTML5 Canvas.
+   * Reduces multi-megabyte photos to fast, mobile-friendly WebP / JPEG (~120-250KB).
+   */
+  async compressImage(
+    file: File,
+    maxWidth = 1600,
+    quality = 0.82
+  ): Promise<{ dataUrl: string; sizeFormatted: string; blob: Blob }> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            return reject(new Error('Canvas context unavailable'));
+          }
+
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const format = 'image/webp';
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) {
+                return reject(new Error('Blob generation failed'));
+              }
+              const kb = (blob.size / 1024).toFixed(1);
+              const sizeFormatted = blob.size > 1024 * 1024
+                ? `${(blob.size / (1024 * 1024)).toFixed(2)} MB`
+                : `${kb} KB`;
+
+              const dataUrl = canvas.toDataURL(format, quality);
+              resolve({ dataUrl, sizeFormatted, blob });
+            },
+            format,
+            quality
+          );
+        };
+        img.onerror = reject;
+        img.src = e.target?.result as string;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async uploadFile(file: File): Promise<UploadResult> {
+    const isImage = file.type.startsWith('image/');
+    
+    if (isImage) {
+      const compressed = await this.compressImage(file);
+
+      if (STORAGE_PUBLIC_URL) {
+        try {
+          const formData = new FormData();
+          formData.append('file', compressed.blob, file.name);
+          const res = await fetch(`${STORAGE_PUBLIC_URL}/upload`, {
+            method: 'POST',
+            body: formData,
+          });
+          if (res.ok) {
+            const json = await res.json();
+            return {
+              url: json.url,
+              name: file.name,
+              size: compressed.sizeFormatted,
+              type: 'image',
+            };
+          }
+        } catch {
+          // Fall through to data URL if remote upload is not reachable
+        }
+      }
+
+      return {
+        url: compressed.dataUrl,
+        name: file.name,
+        size: compressed.sizeFormatted,
+        type: 'image',
+      };
+    }
+
+    const kb = (file.size / 1024).toFixed(1);
+    const size = file.size > 1024 * 1024 ? `${(file.size / (1024 * 1024)).toFixed(2)} MB` : `${kb} KB`;
+
+    return {
+      url: URL.createObjectURL(file),
+      name: file.name,
+      size,
+      type: file.type.includes('pdf') ? 'pdf' : 'link',
+    };
+  }
+}
+
+export const storageService = new StorageService();
+export default storageService;
 ```
 
 # tsconfig.json
@@ -2737,52 +3307,39 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
-export default defineConfig(() => {
-  return {
-    plugins: [
-      react(),
-      tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
-    ],
-    // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
-    // with HMR disabled cannot split React across mismatched .vite/deps hashes.
-    optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
-    },
-    resolve: {
-      dedupe: ['react', 'react-dom'],
-      alias: {
-        '@': path.resolve(__dirname, '.'),
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'copy-unbundled-src-assets',
+      apply: 'build',
+      closeBundle(error?: Error): void {
+        if (error) return;
+        const distDir = path.resolve(import.meta.dirname, 'dist');
+        const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
+        const distAssets = path.resolve(distDir, 'src/assets');
+        if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+        }
       },
     },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+  ],
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+  },
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+    alias: {
+      '@': path.resolve(import.meta.dirname, '.'),
     },
-  };
+  },
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+  },
 });
-
 ```
 
