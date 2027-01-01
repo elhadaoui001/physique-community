@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshCw, BookOpen } from 'lucide-react';
 import siteConfig, { ClassLevel } from '../config/siteConfig';
-import postService, { Post, Attachment } from '../services/postService';
+import postService, { Post } from '../services/postService';
 import PostCard from '../components/PostCard';
-import ImageLightbox from '../components/ImageLightbox';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ClassFeedPageProps {
@@ -11,21 +10,11 @@ interface ClassFeedPageProps {
   onNavigate: (path: string) => void;
 }
 
-const COMIC_2AC_ATTACHMENT: Attachment[] = [
-  {
-    id: 'comic-2ac-history',
-    type: 'image',
-    name: "Histoire de l'atome et des molécules",
-    url: '/comic-history-2ac.webp',
-  },
-];
-
 export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavigate }) => {
   const { t } = useLanguage();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
-  const [isComicLightboxOpen, setIsComicLightboxOpen] = useState<boolean>(false);
 
   const classInfo = siteConfig.classDetails[classLevel];
 
@@ -78,19 +67,6 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
           </button>
         </div>
 
-        {/* 2AC Full-Width Historical Comic Banner (Click opens full-screen lightbox) */}
-        {classLevel === '2AC' && (
-          <div className="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm mb-6 transition-all hover:border-slate-300">
-            <img
-              src="/comic-history-2ac.webp"
-              alt="Histoire de l'atome et des molécules"
-              onClick={() => setIsComicLightboxOpen(true)}
-              className="w-full h-auto object-contain block cursor-zoom-in"
-              loading="eager"
-            />
-          </div>
-        )}
-
         {/* Feed Posts */}
         {loading ? (
           <div className="space-y-4">
@@ -132,17 +108,6 @@ export const ClassFeedPage: React.FC<ClassFeedPageProps> = ({ classLevel, onNavi
           </div>
         )}
       </main>
-
-      {/* Comic Full-Screen Lightbox with Zoom for Reading Speech Bubbles */}
-      {classLevel === '2AC' && (
-        <ImageLightbox
-          images={COMIC_2AC_ATTACHMENT}
-          currentIndex={0}
-          isOpen={isComicLightboxOpen}
-          onClose={() => setIsComicLightboxOpen(false)}
-          onNavigate={() => {}}
-        />
-      )}
 
       <footer className="w-full border-t border-[#E8E5DD] bg-white/70 py-4 px-4 mt-6">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
